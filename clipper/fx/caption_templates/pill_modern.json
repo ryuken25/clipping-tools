@@ -1,0 +1,91 @@
+{
+  "id": "pill_modern",
+  "name": "Pill Modern",
+  "mood": "Kartu gelap membulat dengan teks Segoe tebal title case, kata aktif disorot kotak ungu. Rapi dan premium, terbaca di footage yang ramai/terang; cocok untuk cerita, insight, dan klip serius-lucu.",
+  "best_for": [
+    "podcast",
+    "story",
+    "vtuber"
+  ],
+  "font": "segoeuib.ttf",
+  "size": 80,
+  "case": "title",
+  "fill": "#FFFFFF",
+  "key_fill": "#BBA8FF",
+  "stroke": {
+    "width": 0,
+    "color": "#000000"
+  },
+  "shadow": {
+    "dx": 0,
+    "dy": 4,
+    "blur": 10,
+    "alpha": 0.35
+  },
+  "layout": {
+    "max_words": 3,
+    "max_lines": 2,
+    "gap": 18,
+    "line_height": 1.08,
+    "align": "center",
+    "y": 1450,
+    "break_on": [
+      ".",
+      "?",
+      "!",
+      ","
+    ]
+  },
+  "box": {
+    "type": "card",
+    "color": "#0E0E14",
+    "alpha": 0.72,
+    "radius": 30,
+    "pad_x": 36,
+    "pad_y": 20
+  },
+  "appear": "progressive",
+  "unspoken_alpha": 0.35,
+  "word_in": {
+    "type": "slide_up",
+    "dur": 0.14,
+    "from_scale": 1.0,
+    "from_alpha": 0.0,
+    "dy": 18,
+    "overshoot": 0.0
+  },
+  "active": {
+    "mode": "highlight_box",
+    "color": "#6C4BFF",
+    "scale": 1.0
+  },
+  "card_out": {
+    "type": "fade",
+    "dur": 0.05
+  },
+  "tone": {
+    "loud": {
+      "scale": 1.14,
+      "fill": "#FF5A5A",
+      "shake": 2
+    },
+    "soft": {
+      "scale": 0.92,
+      "alpha": 0.78
+    },
+    "high": {
+      "scale": 1.05,
+      "fill": "#BBA8FF",
+      "rise": 6
+    },
+    "drawl": {
+      "stretch": 1.16,
+      "wave": 3
+    },
+    "laugh": {
+      "scale": 1.08,
+      "fill": "#BBA8FF",
+      "emoji": "😂"
+    }
+  }
+}

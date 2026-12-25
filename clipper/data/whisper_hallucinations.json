@@ -1,0 +1,42 @@
+{
+ "_comment": "Whisper hallucination filter data (MEGAPROMPT_TUNTAS P1.6). Edit this file, not the code. Phrases are compared on lowercase letters/digits only, as a run of consecutive words, anywhere in the clip. stock_phrases_tail_only are dropped only inside the last tail.window_s seconds (they can be real speech elsewhere).",
+ "stock_phrases": [
+  "sampai jumpa di video selanjutnya",
+  "sampai jumpa di video berikutnya",
+  "sampai jumpa di video lainnya",
+  "sampai jumpa lagi di video selanjutnya",
+  "terima kasih telah menonton",
+  "terima kasih sudah menonton",
+  "terima kasih sudah menonton video ini",
+  "terima kasih telah menonton video ini",
+  "terima kasih atas perhatiannya",
+  "jangan lupa subscribe",
+  "jangan lupa like",
+  "jangan lupa like dan subscribe",
+  "silakan subscribe",
+  "subtitle by",
+  "subtitles by",
+  "subtitle oleh",
+  "diterjemahkan oleh",
+  "thanks for watching",
+  "thank you for watching",
+  "please subscribe",
+  "amara.org",
+  "www.mooji.org"
+ ],
+ "stock_phrases_tail_only": [
+  "terima kasih",
+  "sampai jumpa"
+ ],
+ "mixed_letters_digits": true,
+ "no_speech_prob_max": 0.6,
+ "vad": {
+  "enabled": true,
+  "pad_s": 0.25
+ },
+ "tail": {
+  "window_s": 4.0,
+  "isolated_gap_s": 0.6,
+  "max_word_s": 0.7
+ }
+}

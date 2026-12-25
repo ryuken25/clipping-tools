@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipping Tools</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23232a5c'/%3E%3Crect x='4' y='14' width='24' height='4' fill='%239aa5d8'/%3E%3Crect x='12' y='6' width='9' height='20' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#baru">Clipping Tools</a>
+  <nav aria-label="Halaman">
+    <a href="#baru">Video baru</a>
+    <a href="#momen">Momen</a>
+    <a href="#hasil">Hasil</a>
+  </nav>
+  <button class="ai" id="aiButton" type="button"><span class="dot"></span><span id="aiName">AI belum diatur</span></button>
+</header>
+
+<main>
+  <section id="baru" class="view">
+    <h1>Tempel video panjang, AI yang cari momennya.</h1>
+    <form id="newForm" class="new">
+      <div class="source">
+        <label class="sr" for="source">Link YouTube</label>
+        <input id="source" name="source" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" spellcheck="false">
+        <label class="file" tabindex="0">Pilih file<input id="file" type="file" accept="video/*,.mkv"></label>
+      </div>
+      <div class="opts">
+        <label>Jumlah clip
+          <select id="n"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select>
+        </label>
+        <label>Jenis video
+          <select id="template"><option value="auto">Deteksi sendiri</option><option value="podcast">Podcast atau obrolan</option><option value="vtuber">VTuber atau stream</option><option value="finance">Ekonomi</option></select>
+        </label>
+        <label class="grow">Petunjuk (boleh kosong)
+          <input id="hint" type="text" maxlength="200" placeholder="contoh: bagian operasi laring, 05:50">
+        </label>
+        <button class="primary" type="submit">Cari momen</button>
+      </div>
+      <p class="error" id="newError" role="alert" hidden></p>
+    </form>
+    <div id="running"></div>
+    <div id="plans"></div>
+  </section>
+
+  <section id="momen" class="view" hidden><div id="plan"></div></section>
+  <section id="hasil" class="view" hidden><h1>Hasil clip</h1><div id="clips" class="clips"></div></section>
+</main>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <form id="setForm" method="dialog">
+    <div class="dhead"><h2 id="setTitle">Pengaturan AI</h2><button class="x" type="button" id="setClose" aria-label="Tutup">×</button></div>
+    <p>Pakai model apa saja yang punya API gaya OpenAI. Key disimpan di komputer ini, di <code>settings.json</code>.</p>
+    <div class="presets" id="presets" role="group" aria-label="Isi base URL dari penyedia"></div>
+    <label>Base URL<input id="baseUrl" type="text" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://api.contoh.com/v1"></label>
+    <label>API key<input id="apiKey" type="password" autocomplete="off" spellcheck="false"></label>
+    <div class="pair">
+      <label>Model<input id="model" type="text" list="modelList" spellcheck="false" autocomplete="off" placeholder="nama model"></label>
+      <button type="button" id="loadModels">Ambil daftar model</button>
+    </div>
+    <datalist id="modelList"></datalist>
+    <details>
+      <summary>Model video, cadangan, dan bahasa</summary>
+      <label>Model khusus menonton video<input id="videoModel" type="text" list="modelList" spellcheck="false" autocomplete="off" placeholder="kosong = sama dengan model di atas"></label>
+      <label>Model cadangan kalau yang utama gagal<input id="backupModel" type="text" list="modelList" spellcheck="false" autocomplete="off" placeholder="boleh kosong"></label>
+      <label>Bahasa yang dipakai di video<input id="language" type="text" maxlength="4" placeholder="id"></label>
+    </details>
+    <p id="setResult" class="result" role="status" hidden></p>
+    <div class="actions"><button class="primary" type="submit">Simpan dan tes</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {
+  "clean": 1
+ },
+ "pair_min_intensity": 1,
+ "extra": {
+  "bump": 0.04,
+  "bump_k": 12.0,
+  "shake_px": 11.0,
+  "shake_k": 10.0,
+  "shake_hz": 12.0,
+  "overscan": 0.025,
+  "land_dt": 0.1,
+  "dip_s": 0.7
+ },
+ "id": "word_slam",
+ "name": "Word slam judul",
+ "category": "text",
+ "effect": "word_slam",
+ "weight": "heavy",
+ "roles": [
+  "hook"
+ ],
+ "anchor": "clip",
+ "duration_s": 1.0,
+ "intensity": {
+  "1": {
+   "s0": 1.8,
+   "gap_s": 0.16,
+   "line_s": 0.24,
+   "blur": 6,
+   "dip": 0.1,
+   "dur_s": 1.0
+  },
+  "2": {
+   "s0": 2.3,
+   "gap_s": 0.16,
+   "line_s": 0.24,
+   "blur": 6,
+   "dip": 0.1,
+   "dur_s": 1.0
+  },
+  "3": {
+   "s0": 2.6,
+   "gap_s": 0.16,
+   "line_s": 0.24,
+   "blur": 6,
+   "dip": 0.1,
+   "dur_s": 1.0
+  }
+ },
+ "pair_sfx_role": "whoosh",
+ "cooldown_s": 99,
+ "max_per_clip": 1,
+ "covers_face": false,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "podcast",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "slam",
+  "s0": 2.3,
+  "line_gap_s": 0.16,
+  "line_s": 0.24,
+  "back_k": 1.4,
+  "blur": 6,
+  "bump": 0.04,
+  "bump_k": 12,
+  "shake_px": 11,
+  "dip": 0.1,
+  "dip_s": 0.7,
+  "hold_s": 1.0
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.0,
+  "seconds": 1.6
+ },
+ "notes": "KUALITAS WP6: title lines slam in 0.16 s apart (scale s0 -> 1, ease-out-back, blur), camera lands with each line, backdrop dips 0.10; the pipeline's own title takes over at t0 + 1 s"
+}

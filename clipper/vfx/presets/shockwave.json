@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "shockwave",
+ "name": "Gelombang kejut",
+ "category": "impact",
+ "effect": "shockwave",
+ "weight": "heavy",
+ "roles": [
+  "reveal",
+  "final_punchline"
+ ],
+ "anchor": "beat_start",
+ "duration_s": 0.5,
+ "intensity": {
+  "1": {
+   "ring_frames": 10,
+   "r_max": 700,
+   "k1": 0.025,
+   "k2": 0.05,
+   "blur_frames": 4,
+   "punch": 0.03
+  },
+  "2": {
+   "ring_frames": 12,
+   "r_max": 900,
+   "k1": 0.035,
+   "k2": 0.07,
+   "blur_frames": 5,
+   "punch": 0.04
+  },
+  "3": {
+   "ring_frames": 14,
+   "r_max": 1100,
+   "k1": 0.05,
+   "k2": 0.1,
+   "blur_frames": 6,
+   "punch": 0.05
+  }
+ },
+ "pair_sfx_role": "impact",
+ "cooldown_s": 8,
+ "max_per_clip": 1,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": true,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "shock",
+  "blur_px": 2
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.6,
+  "seconds": 1.6
+ }
+}

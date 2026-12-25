@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "comic_speedlines",
+ "name": "Garis kecepatan komik",
+ "category": "comic",
+ "effect": "comic",
+ "weight": "heavy",
+ "roles": [
+  "kaget",
+  "reveal",
+  "punchline"
+ ],
+ "anchor": "beat_start",
+ "duration_s": 0.8,
+ "intensity": {
+  "1": {
+   "kind": "lines",
+   "lines": 50,
+   "alpha": 120
+  },
+  "2": {
+   "kind": "lines",
+   "lines": 70,
+   "alpha": 170
+  },
+  "3": {
+   "kind": "lines",
+   "lines": 90,
+   "alpha": 210
+  }
+ },
+ "pair_sfx_role": "whoosh",
+ "cooldown_s": 4,
+ "max_per_clip": 3,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "vtuber",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "lines"
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.4,
+  "seconds": 1.6
+ }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "vtuber_manis",
+  "name": "VTuber Manis",
+  "mood": "Comic bold huruf kecil, isi putih dengan outline plum gelap dan aksen pink, kata naik pelan lalu digarisbawahi saat diucap. Lembut dan imut untuk stream ; tone high/drawl terasa melayang dan bergelombang.",
+  "best_for": [
+    "vtuber",
+    "singing",
+    "comedy"
+  ],
+  "font": "comicbd.ttf",
+  "size": 88,
+  "case": "lower",
+  "fill": "#FFFFFF",
+  "key_fill": "#FF8FCB",
+  "stroke": {
+    "width": 9,
+    "color": "#3A1238"
+  },
+  "shadow": {
+    "dx": 0,
+    "dy": 5,
+    "blur": 12,
+    "alpha": 0.4
+  },
+  "layout": {
+    "max_words": 3,
+    "max_lines": 2,
+    "gap": 20,
+    "line_height": 1.02,
+    "align": "center",
+    "y": 1440,
+    "break_on": [
+      ".",
+      "?",
+      "!",
+      ","
+    ]
+  },
+  "box": {
+    "type": "none",
+    "color": "#000000",
+    "alpha": 0.55,
+    "radius": 26,
+    "pad_x": 34,
+    "pad_y": 18
+  },
+  "appear": "progressive",
+  "unspoken_alpha": 0.35,
+  "word_in": {
+    "type": "slide_up",
+    "dur": 0.18,
+    "from_scale": 0.92,
+    "from_alpha": 0.0,
+    "dy": 20,
+    "overshoot": 0.0
+  },
+  "active": {
+    "mode": "underline",
+    "color": "#FF8FCB",
+    "scale": 1.0
+  },
+  "card_out": {
+    "type": "fade",
+    "dur": 0.05
+  },
+  "tone": {
+    "loud": {
+      "scale": 1.2,
+      "fill": "#FF4D6D",
+      "shake": 3,
+      "stroke_width": 11
+    },
+    "soft": {
+      "scale": 0.88,
+      "alpha": 0.8
+    },
+    "high": {
+      "scale": 1.1,
+      "fill": "#FF8FCB",
+      "rise": 14
+    },
+    "drawl": {
+      "stretch": 1.22,
+      "wave": 8
+    },
+    "laugh": {
+      "scale": 1.12,
+      "fill": "#FF8FCB",
+      "wave": 4,
+      "emoji": "🤭"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "camera_shake",
+ "name": "Goyang kamera",
+ "category": "shake",
+ "effect": "shake",
+ "weight": "light",
+ "roles": [
+  "kaget",
+  "fail",
+  "reveal"
+ ],
+ "anchor": "beat_start",
+ "duration_s": 0.5,
+ "intensity": {
+  "1": {
+   "amp_px": 6,
+   "dur_s": 0.35,
+   "k": 8
+  },
+  "2": {
+   "amp_px": 10,
+   "dur_s": 0.5,
+   "k": 7
+  },
+  "3": {
+   "amp_px": 16,
+   "dur_s": 0.7,
+   "k": 6
+  }
+ },
+ "pair_sfx_role": "impact",
+ "cooldown_s": 3,
+ "max_per_clip": 4,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip",
+  "finance"
+ ],
+ "css": {
+  "kind": "shake",
+  "amp_px": 10,
+  "dur_s": 0.5
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.6,
+  "seconds": 1.6
+ }
+}

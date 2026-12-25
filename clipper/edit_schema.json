@@ -1,0 +1,971 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://clipper.local/edit_schema.json",
+  "title": "Clipping Tools edit draft contract",
+  "description": "THE contract of the editor draft. Backend (edit_schema.py <- api_edit.py / edit_core.py) validates every draft body against it and answers HTTP 400 {ok:false, code:'bad_draft', error, errors[]} for unknown keys or wrong shapes; the frontend (static/dash/editschema.js) reads it from GET /api/edit-schema for a startup self-check. To add a new draft field: add it to definitions.edits.properties here (and normalise it in edit_core.validate_edits); nothing else needs a key list. ROOT = the body of PUT /api/clips/<id>/edit/draft: {\"edits\": <edits>} or the documented alias {\"edits_json\": <edits>} (the editor UI sends edits_json); the bare edits object itself is accepted too (all keys must be edits keys); an empty body {} means 'empty edits'. Numeric ranges and cross-field rules (e > s, pid exists, overlap, 25 fps rounding, box inside the frame) are NOT here: edit_core.validate_edits owns them and answers code 'invalid_edit'.",
+  "version": 1,
+  "type": "object",
+  "properties": {
+    "edits": {
+      "$ref": "#/definitions/edits"
+    },
+    "edits_json": {
+      "$ref": "#/definitions/edits",
+      "description": "alias of edits (what the editor UI sends)"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "seconds": {
+      "type": "number",
+      "description": "clip seconds (0 = first frame of the rendered clip); the server rounds to the 25 fps grid"
+    },
+    "pid": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "box": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[x, y, w, h] in SOURCE pixels"
+    },
+    "target": {
+      "type": "object",
+      "description": "what the 9:16 frame shows: face (one person), duo (2-up, two stacked), grid (2..6 people), wide (blur-fill), manual (a box drawn on the player)",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "face",
+            "duo",
+            "grid",
+            "wide",
+            "manual"
+          ]
+        },
+        "pid": {
+          "$ref": "#/definitions/pid"
+        },
+        "pids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/pid"
+          },
+          "maxItems": 6
+        },
+        "box": {
+          "$ref": "#/definitions/box"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "face"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pid"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "duo"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pids"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "grid"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pids"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "manual"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "box"
+            ]
+          }
+        }
+      ]
+    },
+    "framing_block": {
+      "type": "object",
+      "required": [
+        "s",
+        "e",
+        "target"
+      ],
+      "properties": {
+        "s": {
+          "$ref": "#/definitions/seconds"
+        },
+        "e": {
+          "$ref": "#/definitions/seconds"
+        },
+        "target": {
+          "$ref": "#/definitions/target"
+        },
+        "force": {
+          "type": "boolean",
+          "description": "rebuild this framing block even when its target matches the automatic framing"
+        }
+      },
+      "additionalProperties": false
+    },
+    "caption_word": {
+      "type": "object",
+      "required": [
+        "w"
+      ],
+      "properties": {
+        "w": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kw": {
+          "type": "boolean",
+          "description": "key word (yellow)"
+        },
+        "s": {
+          "$ref": "#/definitions/seconds"
+        },
+        "e": {
+          "$ref": "#/definitions/seconds"
+        },
+        "ts_src": {
+          "enum": [
+            "aligned_w2v",
+            "whisper_dtw",
+            "user_aligned",
+            "user_unaligned",
+            "user_timed"
+          ],
+          "description": "where this word's timing came from (WP9). The server fills user_aligned / user_unaligned when it aligns typed text to the audio at render time; user_timed = the user gave s/e"
+        },
+        "fix": {
+          "type": "object",
+          "description": "the user corrected this word: `from` is what the card said before (goes to the source glossary, DESIGN_KUALITAS e.5)",
+          "required": [
+            "from"
+          ],
+          "properties": {
+            "from": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "caption": {
+      "type": "object",
+      "description": "a user edit of one caption card: changed text / kw / timing, a new card (id not in captions_auto) or deleted:true",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "s": {
+          "$ref": "#/definitions/seconds"
+        },
+        "e": {
+          "$ref": "#/definitions/seconds"
+        },
+        "pid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/caption_word"
+          },
+          "minItems": 1
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "timing": {
+          "enum": [
+            "audio",
+            "even"
+          ],
+          "description": "words without s/e of a card whose text changed: audio (default) = the renderer aligns the typed text to the sound (caption_asr.align_user_text); even = spread by character length"
+        }
+      },
+      "additionalProperties": false
+    },
+    "person": {
+      "type": "object",
+      "description": "rename a person (voice people p0.. and the extra people x<track_id> made by track_fixes add_person), or give a person without a face a track (track_id may be a track made by track_fixes)",
+      "required": [
+        "pid"
+      ],
+      "properties": {
+        "pid": {
+          "$ref": "#/definitions/pid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "track_id": {
+          "type": "integer"
+        },
+        "visual": {
+          "enum": [
+            "face",
+            "avatar",
+            "tile",
+            "null",
+            null
+          ]
+        },
+        "save_to_registry": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "speaker_fix": {
+      "type": "object",
+      "required": [
+        "s",
+        "e",
+        "pid"
+      ],
+      "properties": {
+        "s": {
+          "$ref": "#/definitions/seconds"
+        },
+        "e": {
+          "$ref": "#/definitions/seconds"
+        },
+        "pid": {
+          "$ref": "#/definitions/pid"
+        }
+      },
+      "additionalProperties": false
+    },
+    "trim": {
+      "type": "object",
+      "properties": {
+        "in": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "out": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "sfx_item": {
+      "type": "object",
+      "description": "id 'a<N>' moves / changes that auto event; id 'u<...>' is a new sound (needs t and role)",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "t": {
+          "$ref": "#/definitions/seconds"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "role of GET /api/sfx/library"
+        },
+        "level_lu": {
+          "type": "number",
+          "description": "-12..0 LU relative to the dialogue (checked by sfx_edit.validate_sfx)"
+        },
+        "variant": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "recording file name or 1-based number"
+        },
+        "src": {
+          "enum": [
+            "user",
+            "refill"
+          ],
+          "description": "'user' = the user placed / changed it (pinned); 'refill' = a suggestion of 'Isi ulang SFX+VFX' (may be overwritten by the next refill)"
+        },
+        "fade_in_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 300
+        },
+        "fade_out_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 800
+        }
+      },
+      "additionalProperties": false
+    },
+    "sfx": {
+      "type": "object",
+      "properties": {
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sfx_item"
+          },
+          "maxItems": 24
+        }
+      },
+      "additionalProperties": false
+    },
+    "beat_item": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "id 'b<N>' moves / changes that auto beat; 'u...' is a new beat (needs t, end, role)",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "t": {
+          "$ref": "#/definitions/seconds"
+        },
+        "end": {
+          "$ref": "#/definitions/seconds"
+        },
+        "role": {
+          "enum": [
+            "hook",
+            "setup",
+            "build",
+            "reveal",
+            "punchline",
+            "final_punchline",
+            "kaget",
+            "canggung",
+            "fail",
+            "emosional",
+            "transisi"
+          ]
+        },
+        "intensity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "words": {
+          "type": "string"
+        },
+        "src": {
+          "enum": [
+            "user",
+            "refill"
+          ]
+        }
+      }
+    },
+    "beats": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "beat sheet diff (same model as sfx): deleted auto beat ids + changed / new items",
+      "properties": {
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/beat_item"
+          },
+          "maxItems": 60
+        }
+      }
+    },
+    "vfx_item": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "id 'v<N>' moves / changes that auto effect; 'u...' is a new effect (needs t and preset). src 'user' = pinned, 'refill' = suggestion from 'Isi ulang'",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "t": {
+          "$ref": "#/definitions/seconds"
+        },
+        "preset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intensity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "dur": {
+          "type": "number"
+        },
+        "beat_id": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "anchor": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "mood": {
+              "type": "string"
+            }
+          }
+        },
+        "src": {
+          "enum": [
+            "user",
+            "refill"
+          ]
+        }
+      }
+    },
+    "vfx": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "VFX diff (same model as sfx): deleted auto effect ids + changed / new items",
+      "properties": {
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/vfx_item"
+          },
+          "maxItems": 24
+        }
+      }
+    },
+    "text_item": {
+      "type": "object",
+      "description": "P2 (not implemented yet, stored verbatim): editable text in the video: title (hook_persistent), context card, name label, commentary text. Tighten when the Teks lane lands.",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "title",
+            "context",
+            "label",
+            "comment"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "s": {
+          "$ref": "#/definitions/seconds"
+        },
+        "e": {
+          "$ref": "#/definitions/seconds"
+        },
+        "pos": {
+          "type": [
+            "string",
+            "object"
+          ],
+          "description": "top | middle | bottom, or {x, y} 0..1 for a free drag"
+        },
+        "size": {
+          "type": "number"
+        },
+        "panel": {
+          "enum": [
+            "on",
+            "off",
+            "auto"
+          ]
+        },
+        "color": {
+          "type": "string"
+        },
+        "kw_color": {
+          "type": "string"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "deleted": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "track_fix": {
+      "type": "object",
+      "description": "P1 manual tracker repair, applied in list order on top of edit/faces.json by track_fixes.apply_fixes (editor payload data.effective AND the render). add_person: {track_id (from POST .../edit/tracks/seed), t, box, name?} makes the extra person pid 'x<track_id>'. merge: {a, b} = same person, b becomes a. split: {track, t, new_id?}: samples from t on become a new track (new_id is filled in by the server). assign_speaker: {track, speaker} = voice <speaker> is this face. Renaming a person = the `people` entry (extra people included).",
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "add_person",
+            "merge",
+            "split",
+            "assign_speaker"
+          ]
+        },
+        "track_id": {
+          "type": "integer",
+          "description": "add_person: id of the seeded track (>= 1000)"
+        },
+        "t": {
+          "$ref": "#/definitions/seconds"
+        },
+        "box": {
+          "$ref": "#/definitions/box"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "a": {
+          "type": "integer",
+          "description": "merge: track kept"
+        },
+        "b": {
+          "type": "integer",
+          "description": "merge: track absorbed"
+        },
+        "track": {
+          "type": "integer",
+          "description": "split / assign_speaker: the track"
+        },
+        "new_id": {
+          "type": "integer",
+          "description": "split: id of the new track (server fills it in when missing)"
+        },
+        "speaker": {
+          "$ref": "#/definitions/pid",
+          "description": "assign_speaker: pid of the VOICE (p0, p1, ...)"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "op"
+            ],
+            "properties": {
+              "op": {
+                "const": "add_person"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "track_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "op"
+            ],
+            "properties": {
+              "op": {
+                "const": "merge"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "op"
+            ],
+            "properties": {
+              "op": {
+                "const": "split"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "track",
+              "t"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "op"
+            ],
+            "properties": {
+              "op": {
+                "const": "assign_speaker"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "track",
+              "speaker"
+            ]
+          }
+        }
+      ]
+    },
+    "commentary_item": {
+      "type": "object",
+      "description": "P4 (not implemented yet, stored verbatim): the user's own voice commentary: where, how long, insert (freeze / slow the source) or over (duck the source). Tighten when the recorder lands.",
+      "required": [
+        "id",
+        "t"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "t": {
+          "$ref": "#/definitions/seconds"
+        },
+        "dur_s": {
+          "type": "number"
+        },
+        "mode": {
+          "enum": [
+            "insert",
+            "over"
+          ]
+        },
+        "duck_db": {
+          "type": "number"
+        },
+        "file": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "deleted": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "hook_edit": {
+      "type": "object",
+      "description": "the title painted on top of the video: new text (1-60 characters) and, optionally, how many seconds it stays on screen (null / absent = as long as the original, usually the whole clip)",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "seconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "teaser_edit": {
+      "type": "object",
+      "description": "the opening teaser (only for renders that have one): mute false = it plays its own audio, true = silent; blur true = motion blur on its swipe",
+      "properties": {
+        "mute": {
+          "type": "boolean"
+        },
+        "blur": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "edits": {
+      "type": "object",
+      "description": "the user's edits as a DIFF against the automatic result; every key optional",
+      "properties": {
+        "framing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/framing_block"
+          }
+        },
+        "captions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/caption"
+          }
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/person"
+          }
+        },
+        "speaker_fixes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/speaker_fix"
+          }
+        },
+        "trim": {
+          "$ref": "#/definitions/trim"
+        },
+        "sfx": {
+          "$ref": "#/definitions/sfx"
+        },
+        "vfx": {
+          "$ref": "#/definitions/vfx"
+        },
+        "beats": {
+          "$ref": "#/definitions/beats"
+        },
+        "hook": {
+          "$ref": "#/definitions/hook_edit"
+        },
+        "teaser": {
+          "$ref": "#/definitions/teaser_edit"
+        },
+        "texts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/text_item"
+          }
+        },
+        "track_fixes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/track_fix"
+          }
+        },
+        "commentary": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/commentary_item"
+          }
+        },
+        "anim": {
+          "$ref": "#/definitions/anim_edit"
+        },
+        "logo": {
+          "$ref": "#/definitions/logo_edit"
+        }
+      },
+      "additionalProperties": false
+    },
+    "render_body": {
+      "type": "object",
+      "description": "body of POST /api/clips/<id>/edit/render. edits / edits_json (same alias rule as the draft body) = render exactly what the UI has right now.",
+      "properties": {
+        "mode": {
+          "enum": [
+            "preview",
+            "final",
+            "audio"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "final": {
+          "type": "boolean",
+          "description": "mode 'audio' only: true = a final (new version), false = a preview"
+        },
+        "edits": {
+          "$ref": "#/definitions/edits"
+        },
+        "edits_json": {
+          "$ref": "#/definitions/edits"
+        },
+        "preview_height": {
+          "enum": [
+            540,
+            720
+          ],
+          "description": "mode 'preview' only: 540 (default, from proxy.mp4) or 720 (720x1280 from proxy720.mp4, built lazily from the source)"
+        },
+        "window": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/seconds"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "mode 'preview' only: render just [a, b] clip seconds ('Render potongan ini'); the server clamps it to 0..duration and at most 6 s"
+        }
+      },
+      "additionalProperties": false
+    },
+    "anim_edit": {
+      "type": "object",
+      "description": "text animation presets (anim_presets.py): caption.word (how each word appears), caption.in / caption.out (the whole card), title.in / title.out (the hook title at the top). Absent = the defaults (word pop, title fade in).",
+      "properties": {
+        "caption": {
+          "type": "object",
+          "properties": {
+            "word": {
+              "type": "string"
+            },
+            "in": {
+              "type": "string"
+            },
+            "out": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "title": {
+          "type": "object",
+          "properties": {
+            "in": {
+              "type": "string"
+            },
+            "out": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "logo_edit": {
+      "type": "object",
+      "description": "the channel's logo animating in over the first seconds: style (anim_presets.LOGO), seconds on screen 0.6-3, size 20-90 % of the width, pos center|top|bottom, at = when it starts (s). style none / absent = no intro logo.",
+      "properties": {
+        "style": {
+          "type": "string"
+        },
+        "seconds": {
+          "type": "number"
+        },
+        "size": {
+          "type": "number"
+        },
+        "pos": {
+          "type": "string"
+        },
+        "at": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

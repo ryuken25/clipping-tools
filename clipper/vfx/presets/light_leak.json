@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "light_leak",
+ "name": "Bocoran cahaya",
+ "category": "light",
+ "effect": "grade",
+ "weight": "light",
+ "roles": [
+  "emosional",
+  "setup"
+ ],
+ "anchor": "beat_start",
+ "duration_s": 2.5,
+ "intensity": {
+  "1": {
+   "alpha": 0.18
+  },
+  "2": {
+   "alpha": 0.25
+  },
+  "3": {
+   "alpha": 0.32
+  }
+ },
+ "pair_sfx_role": null,
+ "cooldown_s": 8,
+ "max_per_clip": 2,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "podcast"
+ ],
+ "css": {
+  "kind": "leak",
+  "alpha": 0.25
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.2,
+  "seconds": 2.4
+ }
+}

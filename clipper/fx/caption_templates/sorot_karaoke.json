@@ -1,0 +1,94 @@
+{
+  "id": "sorot_karaoke",
+  "name": "Sorot Karaoke",
+  "mood": "Satu kartu utuh terlihat redup, kata yang sedang diucap menyala hijau limau: mata penonton ikut ritme bicara. Energik untuk obrolan cepat, rap, nyanyi, dan debat seru.",
+  "best_for": [
+    "podcast",
+    "comedy",
+    "singing",
+    "vtuber"
+  ],
+  "font": "Anton-Regular.ttf",
+  "size": 104,
+  "case": "upper",
+  "fill": "#FFFFFF",
+  "key_fill": "#A6FF3B",
+  "stroke": {
+    "width": 10,
+    "color": "#000000"
+  },
+  "shadow": {
+    "dx": 0,
+    "dy": 6,
+    "blur": 10,
+    "alpha": 0.5
+  },
+  "layout": {
+    "max_words": 3,
+    "max_lines": 2,
+    "gap": 20,
+    "line_height": 1.0,
+    "align": "center",
+    "y": 1430,
+    "break_on": [
+      ".",
+      "?",
+      "!",
+      ","
+    ]
+  },
+  "box": {
+    "type": "none",
+    "color": "#000000",
+    "alpha": 0.55,
+    "radius": 26,
+    "pad_x": 34,
+    "pad_y": 18
+  },
+  "appear": "karaoke",
+  "unspoken_alpha": 0.42,
+  "word_in": {
+    "type": "pop",
+    "dur": 0.09,
+    "from_scale": 0.94,
+    "from_alpha": 0.42,
+    "dy": 0,
+    "overshoot": 0.12
+  },
+  "active": {
+    "mode": "color",
+    "color": "#A6FF3B",
+    "scale": 1.0
+  },
+  "card_out": {
+    "type": "fade",
+    "dur": 0.05
+  },
+  "tone": {
+    "loud": {
+      "scale": 1.2,
+      "fill": "#FF4D4D",
+      "shake": 4,
+      "stroke_width": 12
+    },
+    "soft": {
+      "scale": 0.9,
+      "alpha": 0.75
+    },
+    "high": {
+      "scale": 1.08,
+      "fill": "#A6FF3B",
+      "rise": 10
+    },
+    "drawl": {
+      "stretch": 1.2,
+      "wave": 5
+    },
+    "laugh": {
+      "scale": 1.12,
+      "fill": "#A6FF3B",
+      "shake": 3,
+      "emoji": "🤣"
+    }
+  }
+}

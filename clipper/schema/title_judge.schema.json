@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "clipping-tools:title_judge",
+  "title": "TitleJudgeReply",
+  "description": "Reply of the second-LLM title judge (DESIGN_KUALITAS b.2). Pass = jelas == ya and fragmen == false; for T1 titles also lengkap == true and subjek/predikat not null.",
+  "type": "object",
+  "required": ["jelas", "lengkap", "subjek", "predikat", "fragmen", "alasan"],
+  "additionalProperties": false,
+  "properties": {
+    "jelas": {"enum": ["ya", "tidak"]},
+    "lengkap": {"type": "boolean"},
+    "subjek": {"type": ["string", "null"], "maxLength": 40},
+    "predikat": {"type": ["string", "null"], "maxLength": 40},
+    "objek_atau_keterangan": {"type": ["string", "null"], "maxLength": 60},
+    "fragmen": {"type": "boolean"},
+    "alasan": {"type": "string", "maxLength": 200}
+  }
+}

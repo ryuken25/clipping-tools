@@ -1,0 +1,64 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": -0.04,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "punch_in",
+ "name": "Punch-in",
+ "category": "zoom",
+ "effect": "punch_in",
+ "weight": "light",
+ "roles": [
+  "hook",
+  "punchline",
+  "reveal",
+  "kaget"
+ ],
+ "anchor": "beat_start",
+ "duration_s": 3.0,
+ "intensity": {
+  "1": {
+   "amount": 0.05,
+   "overshoot": 0.15,
+   "up_s": 0.3
+  },
+  "2": {
+   "amount": 0.08,
+   "overshoot": 0.25,
+   "up_s": 0.28
+  },
+  "3": {
+   "amount": 0.1,
+   "overshoot": 0.35,
+   "up_s": 0.24
+  }
+ },
+ "pair_sfx_role": "swoosh",
+ "cooldown_s": 4,
+ "max_per_clip": 3,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": true,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip",
+  "finance"
+ ],
+ "css": {
+  "kind": "zoom",
+  "ease": "out_back",
+  "hold": true
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.4,
+  "seconds": 1.8
+ }
+}

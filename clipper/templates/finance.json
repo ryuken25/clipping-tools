@@ -1,0 +1,275 @@
+{
+ "schema": 1,
+ "id": "finance",
+ "name": "Finance",
+ "description": "Finance / economy explainers: navy base, bold Bahnschrift captions with automatic green/red number highlights, ticker lower-third with the topic, number-led title card, chart or object cutaways, small disclaimer footer, ding/cash SFX only.",
+ "layout": {
+  "engine": "talking_head_chart",
+  "target_face_ratio": 0.24,
+  "face_avoid": true,
+  "face_ypos": [
+   0.5,
+   0.54,
+   0.58
+  ]
+ },
+ "captions": {
+  "enabled": true,
+  "font": {
+   "family": "Bahnschrift",
+   "file": "bahnschrift.ttf",
+   "bold": true,
+   "axes": [
+    700,
+    100
+   ],
+   "size": 92,
+   "min_size": 72
+  },
+  "case": "upper",
+  "fill": "#F3F6FA",
+  "highlight": "#7DD3FC",
+  "outline_w": 6,
+  "outline_color": "#06101D",
+  "outer_outline_w": 0,
+  "shadow": 2,
+  "words_per_card": 3,
+  "y_frac": 0.625,
+  "y_closeup": 0.645,
+  "y_max": 0.69,
+  "pop": {
+   "scale": 92,
+   "alpha": 65
+  },
+  "number_highlight": true,
+  "pos_color": "#22C55E",
+  "neg_color": "#F04438",
+  "neutral_num_color": "#7DD3FC",
+  "language": {
+   "mode": "orig",
+   "target": "en"
+  }
+ },
+ "hook": {
+  "enabled": true,
+  "style": "number_card",
+  "top_frac": 0.085,
+  "min_size": 64,
+  "seconds": 3.0,
+  "numbers_must_be_in_transcript": true,
+  "accent": "#10B981",
+  "mode": "intro"
+ },
+ "badge": {
+  "enabled": false,
+  "style": "minimal",
+  "text": "",
+  "mark": "default",
+  "scale": 1.0
+ },
+ "stickers": {
+  "enabled": true,
+  "max": 5,
+  "mode": "cutaway",
+  "style": "photo",
+  "burst": false,
+  "no_people": true,
+  "no_logos": true,
+  "chart_cards": true,
+  "card_w": 600,
+  "card_h": 340,
+  "card_y_frac": 0.1
+ },
+ "sfx": {
+  "enabled": true,
+  "allowed_roles": [
+   "ding_pos",
+   "cash_register",
+   "coin_clink",
+   "whoosh",
+   "swoosh_short",
+   "sticker_pop"
+  ],
+  "blocked_roles": [],
+  "allow_meme": false,
+  "max_per_clip": 6,
+  "riser": false,
+  "cut_whoosh": 1,
+  "density": "low",
+  "end_sting": {
+   "enabled": false,
+   "kind": "boing",
+   "min_offset_s": 0.1,
+   "max_offset_s": 0.3
+  }
+ },
+ "rhythm": {
+  "sub_min_piece": 2.8,
+  "sub_spacing": 5.0,
+  "max_reactions": 0,
+  "reaction_min": 1.2,
+  "min_cut_s": 0.0,
+  "jump_cuts": true,
+  "pingpong_ban": true
+ },
+ "zoom": {
+  "enabled": true,
+  "amount": 0.06,
+  "max": 2,
+  "cap": 0.06,
+  "spacing": 6.0
+ },
+ "vfx": {
+  "enabled": true,
+  "pack": "clean",
+  "intensity": 1,
+  "banned": [
+   "freeze_desat",
+   "whip_zoom"
+  ]
+ },
+ "grade": {
+  "preset": "cool_clean"
+ },
+ "lower_third": {
+  "enabled": true,
+  "style": "ticker",
+  "text": "",
+  "y_frac": 0.715,
+  "from_topic": true,
+  "start_s": 0.9,
+  "accent": "#10B981",
+  "bg": "#0B1B2E",
+  "show_direction": true
+ },
+ "footer": {
+  "enabled": true,
+  "text_id": "Bukan saran keuangan",
+  "text_en": "Not financial advice",
+  "language": "id",
+  "y_frac": 0.772,
+  "size": 28
+ },
+ "end_card": {
+  "enabled": false
+ },
+ "tail_extend_s": 5.0,
+ "loudness": {
+  "target_lufs": -14.0,
+  "true_peak": -1.5
+ },
+ "framing": {
+  "multi": {
+   "min_turn_s": 1.0,
+   "rapid_turn_max_s": 3.0,
+   "rapid_gap_max_s": 0.8,
+   "duo_layout": "stacked",
+   "group_layout": "grid",
+   "group_min_people": 3,
+   "min_block_s": 1.2,
+   "offscreen_policy": "hold",
+   "max_people_grid": 6
+  }
+ },
+ "director": {
+  "persona": "You are a finance explainer clipper (Indonesian personal-finance / investing / economy Shorts). A great clip states ONE clear claim, backs it with ONE concrete number or comparison spoken in the video, and says why it matters to a normal person. Tone: calm, credible, no hype.",
+  "moment_prompt": "Prefer 20-45 s moments with a claim + a spoken number/percentage/amount + the reason it matters (a rule of thumb, a comparison, a common mistake, a worked example). Reject: pure price predictions ('X will hit Y'), pump-and-dump energy, 'guaranteed' returns, promo/affiliate segments, sponsor reads, trading-signal calls, anything that is advice to buy/sell a named asset. When a moment is mostly a prediction, say so with the word PRICE_PREDICTION in why_it_works.",
+  "hook_prompt": "The hook is a NUMBER-LED TITLE CARD: start with the number from the clip (e.g. '48% ...', 'RP 5 JUTA ...') followed by <= 5 words. Every number and unit in the hook MUST be spoken in the transcript lines you cite (digits or number words) - NEVER invent, round or convert a figure. No 'guaranteed', 'pasti cuan', 'auto kaya', no urgency/pump wording.",
+  "plan_prompt": "Finance edit: put numbers and money words in highlight_keywords (they are coloured green for up/gain and red for down/loss automatically). Cutaways: at most 5, either {\"t\":..,\"chart\":\"up|down\"} (a generic chart card, only when the speaker describes a rise or fall) or a {\"gen\":..} PHOTO of a concrete object (coins, gold bars, house keys, calculator, piggy bank, wallet, bank card): never logos, brands, banknotes showing real people, or real people. SFX: only ding_pos, cash_register, coin_clink or a soft whoosh (a ding on the key number); no comedy stings, no riser. Add \"topic\": one spoken word (e.g. INFLASI, SAHAM, DANA) for the ticker strip.",
+  "safety_rules": [
+   "Never promise or imply returns; avoid pump/hype wording (to the moon, pasti cuan, guaranteed, auto kaya).",
+   "Never invent or alter a figure: every number shown must be spoken in the clip.",
+   "Flag pure price predictions (PRICE_PREDICTION) and prefer clips that explain rather than predict.",
+   "No personalised buy/sell advice for a named asset; keep it educational."
+  ],
+  "hook_max_words": 7,
+  "hook_lang": "same"
+ },
+ "ending": {
+  "mode": "semantic",
+  "max_tail_s": 10.0,
+  "window_s": 12.0
+ },
+ "description_rules": {
+  "banned": [
+   "wajib ditonton",
+   "bikin ngakak",
+   "bikin ngakak parah",
+   "gak nyangka",
+   "nggak nyangka",
+   "gak bakal nyangka",
+   "epik",
+   "luar biasa",
+   "jangan lupa like",
+   "jangan lupa subscribe",
+   "like dan subscribe",
+   "like, share",
+   "subscribe sekarang",
+   "klik link",
+   "auto viral",
+   "pasti viral",
+   "viral banget",
+   "parah banget",
+   "seru banget",
+   "kocak abis",
+   "ngakak abis",
+   "sumpah ngakak",
+   "bikin baper",
+   "bikin nangis",
+   "bikin merinding",
+   "menggemparkan",
+   "heboh",
+   "sensasional",
+   "gak boleh dilewatkan",
+   "jangan sampai ketinggalan",
+   "tonton sampai habis",
+   "tonton sampai akhir",
+   "spill",
+   "fyp",
+   "dive into",
+   "game changer",
+   "game-changer",
+   "unleash",
+   "mind-blowing",
+   "mind blowing",
+   "you won't believe",
+   "you wont believe",
+   "must watch",
+   "must-watch",
+   "like and subscribe",
+   "don't forget to like",
+   "smash that like",
+   "hit the bell",
+   "insane",
+   "epic",
+   "unbelievable",
+   "jaw-dropping",
+   "blew my mind",
+   "going viral",
+   "delve",
+   "buckle up",
+   "in today's video",
+   "hilarious",
+   "pasti cuan",
+   "cuan pasti",
+   "dijamin untung",
+   "dijamin profit",
+   "guaranteed profit",
+   "get rich quick",
+   "cepat kaya",
+   "kaya mendadak",
+   "passive income instan",
+   "to the moon",
+   "bakal naik",
+   "pasti naik",
+   "pasti turun",
+   "financial freedom",
+   "rahasia kaya"
+  ],
+  "disclaimer": "Bukan saran keuangan. Konten ini hanya untuk edukasi dan bukan ajakan membeli atau menjual aset apa pun. Not financial advice."
+ },
+ "intro": {
+  "mode": "none",
+  "hold_s": 0.0
+ }
+}

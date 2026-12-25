@@ -1,0 +1,60 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 3,
+ "extra": {},
+ "id": "kinetic_keyword",
+ "name": "Kata kunci membesar",
+ "category": "text",
+ "effect": "kinetic",
+ "weight": "light",
+ "roles": [
+  "punchline",
+  "reveal",
+  "build"
+ ],
+ "anchor": "beat_start",
+ "duration_s": 0.4,
+ "intensity": {
+  "1": {
+   "peak": 124,
+   "up_ms": 90,
+   "down_ms": 160
+  },
+  "2": {
+   "peak": 132,
+   "up_ms": 90,
+   "down_ms": 200
+  },
+  "3": {
+   "peak": 142,
+   "up_ms": 100,
+   "down_ms": 220
+  }
+ },
+ "pair_sfx_role": "pop",
+ "cooldown_s": 3,
+ "max_per_clip": 5,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "podcast",
+  "finance"
+ ],
+ "css": {
+  "kind": "kinetic",
+  "peak": 132
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.4,
+  "seconds": 1.6
+ }
+}

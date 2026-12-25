@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "id": "drama_noir",
+ "name": "Drama palsu (noir + push)",
+ "category": "grade",
+ "effect": "grade",
+ "weight": "light",
+ "roles": [
+  "build",
+  "emosional",
+  "canggung"
+ ],
+ "anchor": "beat_start",
+ "offset_s": 0.0,
+ "duration_s": 1.6,
+ "extra": {
+  "ramp_s": 0.3
+ },
+ "intensity": {
+  "1": {
+   "sat": 0.45,
+   "con": 1.08,
+   "vignette": 0.45,
+   "push": 0.04
+  },
+  "2": {
+   "sat": 0.3,
+   "con": 1.12,
+   "vignette": 0.6,
+   "push": 0.05
+  },
+  "3": {
+   "sat": 0.15,
+   "con": 1.18,
+   "vignette": 0.75,
+   "push": 0.06
+  }
+ },
+ "pair_sfx_role": null,
+ "sfx_offset_s": 0.0,
+ "cooldown_s": 10,
+ "max_per_clip": 1,
+ "covers_face": false,
+ "flash": false,
+ "scale_change": true,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "grade",
+  "mood": "noir"
+ },
+ "preview": {
+  "src": "synthetic",
+  "t": 0.4,
+  "seconds": 2.0
+ }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "clean_v2",
+  "name": "Clean v2",
+  "mood": "Gaya v1 yang disukai owner (Arial Black putih, outline hitam, kata muncul satu-satu) tapi lebih hidup: pop kecil yang settle, kata aktif sedikit membesar, tone halus. Default aman untuk podcast komedi .",
+  "best_for": [
+    "podcast",
+    "comedy",
+    "story"
+  ],
+  "font": "ariblk.ttf",
+  "size": 92,
+  "case": "upper",
+  "fill": "#FFFFFF",
+  "key_fill": "#FFD400",
+  "stroke": {
+    "width": 9,
+    "color": "#000000"
+  },
+  "shadow": {
+    "dx": 0,
+    "dy": 5,
+    "blur": 8,
+    "alpha": 0.45
+  },
+  "layout": {
+    "max_words": 3,
+    "max_lines": 2,
+    "gap": 22,
+    "line_height": 0.98,
+    "align": "center",
+    "y": 1440,
+    "break_on": [
+      ".",
+      "?",
+      "!",
+      ","
+    ]
+  },
+  "box": {
+    "type": "none",
+    "color": "#000000",
+    "alpha": 0.55,
+    "radius": 26,
+    "pad_x": 34,
+    "pad_y": 18
+  },
+  "appear": "progressive",
+  "unspoken_alpha": 0.35,
+  "word_in": {
+    "type": "pop",
+    "dur": 0.11,
+    "from_scale": 0.9,
+    "from_alpha": 0.25,
+    "dy": 0,
+    "overshoot": 0.06
+  },
+  "active": {
+    "mode": "color_scale",
+    "color": "#FFD400",
+    "scale": 1.05
+  },
+  "card_out": {
+    "type": "fade",
+    "dur": 0.05
+  },
+  "tone": {
+    "loud": {
+      "scale": 1.16,
+      "fill": "#FF4D4D",
+      "shake": 3,
+      "stroke_width": 11
+    },
+    "soft": {
+      "scale": 0.9,
+      "alpha": 0.8
+    },
+    "high": {
+      "scale": 1.06,
+      "fill": "#FFD400",
+      "rise": 8
+    },
+    "drawl": {
+      "stretch": 1.14,
+      "wave": 4
+    },
+    "laugh": {
+      "scale": 1.1,
+      "fill": "#FFD400",
+      "shake": 2,
+      "emoji": "😂"
+    }
+  }
+}

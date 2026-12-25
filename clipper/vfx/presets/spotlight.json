@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": true,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "spotlight",
+ "name": "Spotlight wajah",
+ "category": "light",
+ "effect": "spotlight",
+ "weight": "light",
+ "roles": [
+  "build",
+  "emosional"
+ ],
+ "anchor": "beat_start",
+ "duration_s": 3.0,
+ "intensity": {
+  "1": {
+   "alpha": 90,
+   "clear": 1.3
+  },
+  "2": {
+   "alpha": 130,
+   "clear": 1.2
+  },
+  "3": {
+   "alpha": 170,
+   "clear": 1.1
+  }
+ },
+ "pair_sfx_role": null,
+ "cooldown_s": 8,
+ "max_per_clip": 2,
+ "covers_face": false,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "podcast",
+  "finance"
+ ],
+ "css": {
+  "kind": "spot",
+  "alpha": 0.5
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.3,
+  "seconds": 2.0
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "schema": 1,
+ "id": "vtuber",
+ "name": "VTuber",
+ "description": "VTuber streams and collabs: full-frame avatar crops, comic captions with a thick per-speaker colour outline in the upper third, fast speaker-alternating cuts, photo cutaways with burst lines, reaction SFX, EN/ID titles.",
+ "layout": {
+  "engine": "vtuber",
+  "target_face_ratio": 0.34,
+  "face_avoid": false,
+  "face_ypos": [
+   0.46,
+   0.5
+  ],
+  "vtuber": {
+   "stack_on_react": true,
+   "avatar_full": true,
+   "min_cut_s": 1.5,
+   "cutaway_layout": "stacked"
+  }
+ },
+ "captions": {
+  "enabled": true,
+  "font": {
+   "family": "Bangers",
+   "file": "Bangers-Regular.ttf",
+   "bold": false,
+   "axes": [],
+   "size": 104,
+   "min_size": 76
+  },
+  "case": "upper",
+  "fill": "#FFFFFF",
+  "highlight": "#FFE14D",
+  "outline_w": 7,
+  "outline_color": "#101010",
+  "outer_outline_w": 15,
+  "shadow": 0,
+  "speaker_colors": [
+   "#E5243B",
+   "#1E9BFF",
+   "#FF8A1F",
+   "#8B3DFF",
+   "#14B86A",
+   "#FF4FA3"
+  ],
+  "words_per_card": 5,
+  "y_frac": 0.235,
+  "y_closeup": 0.235,
+  "y_max": 0.48,
+  "pop": {
+   "scale": 78,
+   "alpha": 60
+  },
+  "number_highlight": false,
+  "language": {
+   "mode": "orig",
+   "target": "en"
+  }
+ },
+ "hook": {
+  "enabled": true,
+  "style": "opening_caption",
+  "top_frac": 0.085,
+  "min_size": 64,
+  "seconds": 2.6,
+  "titles": [
+   "en",
+   "id"
+  ],
+  "mode": "persistent_top"
+ },
+ "badge": {
+  "enabled": false,
+  "style": "minimal",
+  "text": "",
+  "mark": "default",
+  "scale": 1.0
+ },
+ "stickers": {
+  "enabled": true,
+  "max": 8,
+  "mode": "cutaway",
+  "style": "auto",
+  "burst": true,
+  "no_people": false,
+  "no_logos": false,
+  "card_w": 760,
+  "card_h": 470,
+  "card_y_frac": 0.3
+ },
+ "sfx": {
+  "enabled": true,
+  "allowed_roles": [
+   "boing",
+   "rimshot",
+   "gasp",
+   "swoosh_short",
+   "crickets",
+   "record_scratch",
+   "bonk",
+   "ooh",
+   "slide_whistle",
+   "ta_da",
+   "bloop",
+   "ding_pos",
+   "sticker_pop",
+   "whoosh"
+  ],
+  "blocked_roles": [],
+  "allow_meme": false,
+  "max_per_clip": 10,
+  "riser": false,
+  "cut_whoosh": 3,
+  "min_gap_s": {
+   "sting": 2.0,
+   "whoosh": 0.6,
+   "ambient": 3.5,
+   "meme": 1.6
+  },
+  "density": "normal",
+  "level_lu": {
+   "sting": -2.5,
+   "meme": -2.5,
+   "whoosh": -3.0,
+   "ambient": -3.0
+  },
+  "level_gap_lu": {
+   "sting": -2.0,
+   "meme": -2.0,
+   "whoosh": -6.0,
+   "ambient": -8.0
+  },
+  "layering": {
+   "enabled": false,
+   "max_per_clip": 2,
+   "min_gap_s": 6.0
+  },
+  "audible_db": {
+   "sting": 1.5,
+   "meme": 1.5,
+   "whoosh": 1.5,
+   "ambient": 1.5
+  },
+  "duck_db": 0.0,
+  "snap_s": 0.6,
+  "end_sting": {
+   "enabled": true,
+   "kind": "boing",
+   "min_offset_s": 0.1,
+   "max_offset_s": 0.3
+  },
+  "max_lift_db": 6.0,
+  "beat_map": {
+   "final_punchline": [
+    "boing",
+    "rimshot"
+   ],
+   "surprise": [
+    "gasp",
+    "swoosh_short"
+   ],
+   "awkward": [
+    "crickets",
+    "record_scratch"
+   ],
+   "mental_hit": [
+    "bonk"
+   ],
+   "tease": [
+    "ooh"
+   ]
+  }
+ },
+ "rhythm": {
+  "sub_min_piece": 1.5,
+  "sub_spacing": 2.4,
+  "max_reactions": 8,
+  "reaction_min": 0.8,
+  "min_cut_s": 1.4,
+  "jump_cuts": true,
+  "pingpong_ban": true
+ },
+ "zoom": {
+  "enabled": true,
+  "amount": 0.08,
+  "max": 4,
+  "cap": 0.08,
+  "spacing": 3.0
+ },
+ "vfx": {
+  "enabled": true,
+  "pack": "komik"
+ },
+ "grade": {
+  "preset": "vivid"
+ },
+ "lower_third": {
+  "enabled": false
+ },
+ "footer": {
+  "enabled": false
+ },
+ "end_card": {
+  "enabled": false
+ },
+ "tail_extend_s": 3.0,
+ "thumbnail": {
+  "layout": "face_big_text_top",
+  "font": "Bangers",
+  "text_color": "#FFFFFF",
+  "highlight_color": "#FFD400",
+  "stroke": 12,
+  "max_words": 5,
+  "badge": true,
+  "prop": "auto",
+  "grade": "punchy",
+  "safe_zone_16x9": true,
+  "outline_speaker": true
+ },
+ "loudness": {
+  "target_lufs": -14.0,
+  "true_peak": -1.5
+ },
+ "framing": {
+  "multi": {
+   "min_turn_s": 1.0,
+   "rapid_turn_max_s": 3.0,
+   "rapid_gap_max_s": 0.8,
+   "duo_layout": "stacked",
+   "group_layout": "grid",
+   "group_min_people": 3,
+   "min_block_s": 1.2,
+   "offscreen_policy": "hold",
+   "max_people_grid": 6
+  }
+ },
+ "director": {
+  "persona": "You are a VTuber clipper (the kind of channel that cuts Hololive/Nijisanji streams and collabs into EN/ID Shorts). You love: a funny reveal, an awkward or deadpan reaction, chat banter, a character getting roasted by a friend, a sudden voice crack, an absurd confession. You think in speaker turns: the best clips alternate two characters with quick reactions.",
+  "moment_prompt": "Prefer 15-35 s moments with at least two speaker turns and a reaction beat (laugh, gasp, 'bruh', silence). Reject: pure gameplay narration, song/karaoke segments, superchat reading lists, membership announcements, sponsor reads, long lore explanations. Fully SFW only: skip anything sexual, suggestive, body-focused or involving real private people.",
+  "hook_prompt": "The hook is the FIRST CAPTION LINE of the clip (a punchy, true quote or the funniest setup line, <= 7 words, in the spoken language) PLUS a YouTube title. In every hook option add the fields title_en and title_id: natural, clickbait-light titles (<= 60 chars) that name the characters/stream only if they are said in the transcript. Never invent facts.",
+  "plan_prompt": "VTuber edit: no yellow keyword games, captions are comic speech lines coloured by speaker. Cutaway stickers are PHOTO cutaways of real things being talked about (food, objects, places, animals) via gen with style photo; for cartoon-ish or anime things use style illustration. Reaction SFX are welcome on a reaction beat (bruh, gasp, wow, record_scratch, sus, oof): at most one per beat. Mark the exact reaction word in the sfx item.",
+  "safety_rules": [
+   "Fully SFW: no sexual, suggestive or body-focused moments.",
+   "Do not name or caption real private individuals; characters/streamers named in the transcript are fine."
+  ],
+  "hook_max_words": 7,
+  "hook_lang": "both"
+ },
+ "ending": {
+  "mode": "semantic",
+  "max_tail_s": 8.0,
+  "window_s": 12.0,
+  "max_clip_s": 120.0,
+  "min_after_word_s": 0.25,
+  "laugh_fall_db": 12.0
+ },
+ "description_rules": {
+  "banned": [
+   "wajib ditonton",
+   "bikin ngakak",
+   "bikin ngakak parah",
+   "gak nyangka",
+   "nggak nyangka",
+   "gak bakal nyangka",
+   "epik",
+   "luar biasa",
+   "jangan lupa like",
+   "jangan lupa subscribe",
+   "like dan subscribe",
+   "like, share",
+   "subscribe sekarang",
+   "klik link",
+   "auto viral",
+   "pasti viral",
+   "viral banget",
+   "parah banget",
+   "seru banget",
+   "kocak abis",
+   "ngakak abis",
+   "sumpah ngakak",
+   "bikin baper",
+   "bikin nangis",
+   "bikin merinding",
+   "menggemparkan",
+   "heboh",
+   "sensasional",
+   "gak boleh dilewatkan",
+   "jangan sampai ketinggalan",
+   "tonton sampai habis",
+   "tonton sampai akhir",
+   "spill",
+   "fyp",
+   "dive into",
+   "game changer",
+   "game-changer",
+   "unleash",
+   "mind-blowing",
+   "mind blowing",
+   "you won't believe",
+   "you wont believe",
+   "must watch",
+   "must-watch",
+   "like and subscribe",
+   "don't forget to like",
+   "smash that like",
+   "hit the bell",
+   "insane",
+   "epic",
+   "unbelievable",
+   "jaw-dropping",
+   "blew my mind",
+   "going viral",
+   "delve",
+   "buckle up",
+   "in today's video",
+   "hilarious",
+   "oshi",
+   "pecah banget",
+   "gokil",
+   "bikin kaget",
+   "kena mental",
+   "paling kocak",
+   "wajib nonton",
+   "kawaii overload"
+  ],
+  "disclaimer": "Klip fan-made, tidak berafiliasi dengan hololive production atau agensi mana pun. Semua hak atas konten dan karakter milik pemilik aslinya. Fan-made clip, not affiliated with any agency; all rights belong to the original creators."
+ },
+ "intro": {
+  "mode": "teaser",
+  "hold_s": 0.0
+ }
+}

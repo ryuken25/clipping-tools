@@ -1,0 +1,118 @@
+{
+ "version": 1,
+ "offset_s": -0.04,
+ "sfx_offset_s": -0.02,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {
+  "clean": 1,
+  "cinematic": 1
+ },
+ "pair_min_intensity": 1,
+ "extra": {
+  "shake_k": 6.0,
+  "blur_k1": 0.035,
+  "blur_k2": 0.07,
+  "sat": 0.35
+ },
+ "id": "impact_flash",
+ "name": "Impact flash",
+ "category": "impact",
+ "effect": "impact",
+ "weight": "heavy",
+ "roles": [
+  "punchline",
+  "final_punchline",
+  "reveal"
+ ],
+ "anchor": "last_word_end",
+ "duration_s": 1.45,
+ "intensity": {
+  "1": {
+   "punch": 0.1,
+   "settle": 0.05,
+   "shake_pct": 0.014,
+   "flash": 0.16,
+   "flash_s": 0.3,
+   "rgb_px": 10,
+   "ring": true,
+   "lines": false,
+   "vig": 90,
+   "stamp": true,
+   "hold_s": 0.8,
+   "dur_s": 1.05
+  },
+  "2": {
+   "punch": 0.15,
+   "settle": 0.08,
+   "shake_pct": 0.024,
+   "flash": 0.24,
+   "flash_s": 0.35,
+   "rgb_px": 16,
+   "ring": true,
+   "lines": true,
+   "vig": 120,
+   "stamp": true,
+   "hold_s": 1.0,
+   "dur_s": 1.25
+  },
+  "3": {
+   "punch": 0.2,
+   "settle": 0.1,
+   "shake_pct": 0.032,
+   "flash": 0.3,
+   "flash_s": 0.4,
+   "rgb_px": 22,
+   "ring": true,
+   "lines": true,
+   "vig": 150,
+   "stamp": true,
+   "hold_s": 1.2,
+   "dur_s": 1.45
+  }
+ },
+ "pair_sfx_role": "impact",
+ "cooldown_s": 4,
+ "max_per_clip": 3,
+ "covers_face": true,
+ "flash": true,
+ "scale_change": true,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip",
+  "finance"
+ ],
+ "css": {
+  "kind": "impact",
+  "punch": [
+   0.15,
+   0.08
+  ],
+  "punch_up_s": 0.08,
+  "settle_s": 0.32,
+  "hold_s": 1.0,
+  "release_s": 0.25,
+  "flash": 0.24,
+  "flash_s": 0.35,
+  "rgb_px": 16,
+  "shake_pct": 0.024,
+  "shake_k": 6,
+  "shake_s": 0.5,
+  "saturation": 0.35,
+  "stamp": true,
+  "ring": true,
+  "lines": true
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.6,
+  "seconds": 2.4,
+  "params": {
+   "text": "TOLOL!"
+  }
+ },
+ "notes": "KUALITAS WP6: punch 15 % -> 8 % hold, soft flash 0.35 s, RGB split, zoom blur, one PNG sequence (ring, speed lines, vignette, Bangers stamp); stamp text = params.text"
+}

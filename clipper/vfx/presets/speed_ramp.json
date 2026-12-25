@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "offset_s": -0.04,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": true,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "speed_ramp",
+ "name": "Slow-mo sebelum punchline",
+ "category": "retime",
+ "effect": "speed_ramp",
+ "weight": "heavy",
+ "roles": [
+  "punchline",
+  "final_punchline"
+ ],
+ "anchor": "before_beat",
+ "duration_s": 0.48,
+ "intensity": {
+  "1": {
+   "frames": 10
+  },
+  "2": {
+   "frames": 12
+  },
+  "3": {
+   "frames": 14
+  }
+ },
+ "pair_sfx_role": "riser",
+ "cooldown_s": 10,
+ "max_per_clip": 1,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "ramp",
+  "badge": "0,5x"
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.6,
+  "seconds": 2.0
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "comic_halftone",
+ "name": "Titik halftone",
+ "category": "comic",
+ "effect": "comic",
+ "weight": "light",
+ "roles": [
+  "canggung",
+  "fail",
+  "emosional"
+ ],
+ "anchor": "beat_start",
+ "duration_s": 1.2,
+ "intensity": {
+  "1": {
+   "kind": "halftone",
+   "alpha": 40,
+   "step": 22
+  },
+  "2": {
+   "kind": "halftone",
+   "alpha": 60,
+   "step": 18
+  },
+  "3": {
+   "kind": "halftone",
+   "alpha": 80,
+   "step": 14
+  }
+ },
+ "pair_sfx_role": null,
+ "cooldown_s": 6,
+ "max_per_clip": 2,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "vtuber",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "halftone",
+  "alpha": 0.25
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.3,
+  "seconds": 1.8
+ }
+}

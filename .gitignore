@@ -1,0 +1,33 @@
+# settings and keys stay on this computer
+settings.json
+settings.tmp
+.env
+*.token
+
+# made while working
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+outputs/
+clipper/sources/
+clipper/renders/
+clipper/work/
+clipper/work_autoclip/
+clipper/ai_out/
+clipper/qa_out/
+clipper/outputs/
+clipper/qa_calibration.md
+clipper/data/jobs/
+clipper/data/plans/
+clipper/data/visual_cache/
+clipper/data/gpu.lock
+clipper/assets/sfx_user/
+clipper/data/sfx_peaks.json
+clipper/assets/stickers*/
+
+# downloaded by setup_models.py
+clipper/assets/models/sface.onnx
+clipper/assets/models/insightface/
+clipper/assets/models/spkrec-ecapa-voxceleb/

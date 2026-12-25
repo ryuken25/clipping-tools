@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "clipping-tools:fx_judge",
+  "title": "FxJudge",
+  "description": "Replies and stored judgements of fx_judge.py (DESIGN_KUALITAS c.5). audio_reply = one listening call, text_batch_reply = one batch text call per clip, judgement = what is stored on plan items (item.judge).",
+  "definitions": {
+    "verdict": {"enum": ["cocok", "netral", "tidak_cocok", "mengganggu"]},
+    "timing": {"enum": ["pas", "terlalu_awal", "terlalu_telat", "menimpa_kata"]},
+    "audio_reply": {
+      "type": "object",
+      "required": ["which_has_sfx", "verdict", "timing", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "which_has_sfx": {"enum": ["1", "2", "tidak_tahu"]},
+        "verdict": {"$ref": "#/definitions/verdict"},
+        "timing": {"$ref": "#/definitions/timing"},
+        "reason": {"type": "string", "maxLength": 200}
+      }
+    },
+    "text_batch_reply": {
+      "type": "object",
+      "required": ["items"],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "verdict", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "verdict": {"$ref": "#/definitions/verdict"},
+              "intent_kalimat": {"type": ["string", "null"], "maxLength": 80},
+              "reason": {"type": "string", "maxLength": 200}
+            }
+          }
+        }
+      }
+    },
+    "judgement": {
+      "type": "object",
+      "required": ["mode", "heard_ok", "verdict", "reason", "model", "cost", "cached", "juri_tidak_mendengar"],
+      "properties": {
+        "mode": {"enum": ["audio", "text", "skip"]},
+        "heard_ok": {"type": ["boolean", "null"]},
+        "verdict": {"enum": ["cocok", "netral", "tidak_cocok", "mengganggu", "gagal", "diabaikan"]},
+        "timing": {"type": ["string", "null"]},
+        "reason": {"type": "string"},
+        "model": {"type": "string"},
+        "cost": {"type": "number", "minimum": 0},
+        "cached": {"type": "boolean"},
+        "juri_tidak_mendengar": {"type": "boolean"}
+      }
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/definitions/audio_reply"},
+    {"$ref": "#/definitions/text_batch_reply"},
+    {"$ref": "#/definitions/judgement"}
+  ]
+}

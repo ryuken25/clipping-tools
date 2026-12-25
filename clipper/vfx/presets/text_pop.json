@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "offset_s": 0.07,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "text_pop",
+ "name": "Teks pop (kata pendek)",
+ "category": "text",
+ "effect": "impact",
+ "weight": "light",
+ "roles": [
+  "punchline",
+  "reveal",
+  "kaget",
+  "canggung",
+  "fail"
+ ],
+ "anchor": "last_word_end",
+ "duration_s": 1.0,
+ "intensity": {
+  "1": {
+   "punch": 0.0,
+   "settle": 0.0,
+   "shake_pct": 0.0,
+   "flash": 0.0,
+   "flash_s": 0.05,
+   "rgb_px": 0,
+   "ring": false,
+   "lines": false,
+   "vig": 0,
+   "stamp": true,
+   "hold_s": 0.6,
+   "dur_s": 0.8
+  },
+  "2": {
+   "punch": 0.0,
+   "settle": 0.0,
+   "shake_pct": 0.0,
+   "flash": 0.0,
+   "flash_s": 0.05,
+   "rgb_px": 0,
+   "ring": false,
+   "lines": false,
+   "vig": 0,
+   "stamp": true,
+   "hold_s": 0.8,
+   "dur_s": 1.0
+  },
+  "3": {
+   "punch": 0.0,
+   "settle": 0.0,
+   "shake_pct": 0.0,
+   "flash": 0.0,
+   "flash_s": 0.05,
+   "rgb_px": 0,
+   "ring": false,
+   "lines": false,
+   "vig": 0,
+   "stamp": true,
+   "hold_s": 1.0,
+   "dur_s": 1.2
+  }
+ },
+ "pair_sfx_role": null,
+ "cooldown_s": 3,
+ "max_per_clip": 6,
+ "covers_face": false,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip",
+  "finance"
+ ],
+ "css": {
+  "kind": "impact",
+  "punch": [
+   0,
+   0
+  ],
+  "punch_up_s": 0.08,
+  "settle_s": 0.1,
+  "hold_s": 0.8,
+  "release_s": 0.2,
+  "flash": 0,
+  "flash_s": 0.05,
+  "rgb_px": 0,
+  "shake_pct": 0,
+  "shake_k": 0,
+  "shake_s": 0.1,
+  "saturation": 0,
+  "stamp": true,
+  "ring": false,
+  "lines": false
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.6,
+  "seconds": 2.0,
+  "params": {
+   "text": "HAH?"
+  }
+ },
+ "notes": "tegas lucu 3: a short pop word (the impact stamp layer alone: no zoom, no flash, no shake). params.text = the word; the comedy playbook puts it on a beat as a light effect"
+}

@@ -1,0 +1,3819 @@
+{
+ "version": 1,
+ "sample_rate": 48000,
+ "bit_depth": 24,
+ "channels": 1,
+ "licence_classes": {
+  "cc0": "CC0 / public domain / own synthesis (default ON)",
+  "permissive": "CC-BY, attribution required (needs allow_attrib_sfx)"
+ },
+ "roles": {
+  "sticker_pop": {
+   "meaning": "tiny pop when a sticker appears",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "comedy": false,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "punch_hit": {
+   "meaning": "short thud on the punchline zoom",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "comedy": false,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "ding_pos": {
+   "meaning": "clean positive ding / payoff accent",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "comedy": false,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "whoosh": {
+   "meaning": "medium whoosh for cuts and zooms",
+   "vibes": [
+    "transition"
+   ],
+   "comedy": false,
+   "offset_db": -18.0,
+   "pre": false
+  },
+  "vine_boom": {
+   "meaning": "deep boom thud, the classic 'wait, WHAT' hit",
+   "vibes": [
+    "shock",
+    "punchline",
+    "emphasis"
+   ],
+   "comedy": true,
+   "offset_db": -12.0,
+   "pre": false
+  },
+  "boom_thud": {
+   "meaning": "sub-bass drop hit (own synth): boom for shock or a punchline",
+   "vibes": [
+    "shock",
+    "punchline",
+    "emphasis"
+   ],
+   "comedy": true,
+   "offset_db": -12.0,
+   "pre": false
+  },
+  "bruh": {
+   "meaning": "flat 'bruh' reaction to something dumb",
+   "vibes": [
+    "cringe",
+    "awkward",
+    "sarcasm"
+   ],
+   "comedy": true,
+   "offset_db": -12.0,
+   "pre": false
+  },
+  "record_scratch": {
+   "meaning": "record scratch stop: 'wait, hold on, freeze'",
+   "vibes": [
+    "awkward",
+    "shock",
+    "sarcasm"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "rimshot": {
+   "meaning": "ba-dum-tss after a joke",
+   "vibes": [
+    "punchline",
+    "sarcasm"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "sad_violin": {
+   "meaning": "sad violin for a pathetic fail",
+   "vibes": [
+    "fail",
+    "sarcasm",
+    "cringe"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "airhorn": {
+   "meaning": "short air horn hype blast",
+   "vibes": [
+    "win",
+    "bro-moment",
+    "emphasis"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "crickets": {
+   "meaning": "crickets for dead silence after a joke that died",
+   "vibes": [
+    "awkward",
+    "sarcasm",
+    "cringe"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "fail_trombone": {
+   "meaning": "wah-wah-wah-wahhh sad trombone",
+   "vibes": [
+    "fail",
+    "sarcasm"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "fail_blip": {
+   "meaning": "descending game 'fail' blip (soft wah-wah)",
+   "vibes": [
+    "fail",
+    "cringe",
+    "cute"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "dramatic_sting": {
+   "meaning": "dun-dun dramatic sting",
+   "vibes": [
+    "tension",
+    "shock",
+    "punchline"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "oh_no": {
+   "meaning": "'oh no' comedic doom sting",
+   "vibes": [
+    "fail",
+    "shock",
+    "cringe"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "wow": {
+   "meaning": "'wow' amazed reaction",
+   "vibes": [
+    "shock",
+    "win",
+    "emphasis"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "gasp": {
+   "meaning": "short audience gasp",
+   "vibes": [
+    "shock",
+    "tension"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "ooh": {
+   "meaning": "crowd 'oooh' (that was awkward / burn)",
+   "vibes": [
+    "awkward",
+    "cringe",
+    "bro-moment"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "applause": {
+   "meaning": "short applause burst (<= 1.5 s)",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "crowd_laugh": {
+   "meaning": "short audience laugh (<= 1.5 s)",
+   "vibes": [
+    "punchline"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "crowd_boo": {
+   "meaning": "short crowd boo",
+   "vibes": [
+    "fail",
+    "cringe"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "error_ping": {
+   "meaning": "system error / notification ping",
+   "vibes": [
+    "cringe",
+    "fail",
+    "sarcasm"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "error_buzzer": {
+   "meaning": "wrong-answer buzzer",
+   "vibes": [
+    "fail",
+    "cringe"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "cash_register": {
+   "meaning": "cash register 'ka-ching'",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "bonk": {
+   "meaning": "hollow 'bonk' hit",
+   "vibes": [
+    "punchline",
+    "cute",
+    "sarcasm"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "boing": {
+   "meaning": "cartoon spring boing",
+   "vibes": [
+    "cute",
+    "punchline"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "slide_whistle": {
+   "meaning": "slide whistle up/down",
+   "vibes": [
+    "cute",
+    "fail",
+    "awkward"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "gong": {
+   "meaning": "gong hit for a pompous or sarcastic moment",
+   "vibes": [
+    "sarcasm",
+    "emphasis",
+    "awkward"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "cymbal_crash": {
+   "meaning": "cymbal crash accent",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "wolf_whistle": {
+   "meaning": "wolf whistle",
+   "vibes": [
+    "bro-moment",
+    "cute"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "slap": {
+   "meaning": "slap / smack",
+   "vibes": [
+    "shock",
+    "punchline"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "sigh": {
+   "meaning": "tired sigh",
+   "vibes": [
+    "fail",
+    "awkward"
+   ],
+   "comedy": true,
+   "offset_db": -18.0,
+   "pre": false
+  },
+  "yawn": {
+   "meaning": "yawn for boring or slow",
+   "vibes": [
+    "awkward",
+    "sarcasm"
+   ],
+   "comedy": true,
+   "offset_db": -18.0,
+   "pre": false
+  },
+  "kiss": {
+   "meaning": "kiss smack",
+   "vibes": [
+    "cute"
+   ],
+   "comedy": true,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "glass_break": {
+   "meaning": "glass shatter (short)",
+   "vibes": [
+    "shock",
+    "fail"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "oof": {
+   "meaning": "'oof' hurt reaction",
+   "vibes": [
+    "fail",
+    "cringe"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "faaah": {
+   "meaning": "'faaah' meme wail for an unbelievably bad moment",
+   "vibes": [
+    "cringe",
+    "fail"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "emotional_damage": {
+   "meaning": "'emotional damage' meme line",
+   "vibes": [
+    "sarcasm",
+    "fail"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "sheesh": {
+   "meaning": "'sheesh' impressed bro reaction",
+   "vibes": [
+    "bro-moment",
+    "win"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "sus": {
+   "meaning": "suspicious 'sus' sting",
+   "vibes": [
+    "awkward",
+    "sarcasm",
+    "tension"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "ta_da": {
+   "meaning": "ta-da reveal fanfare",
+   "vibes": [
+    "win",
+    "tension"
+   ],
+   "comedy": true,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "swoosh_short": {
+   "meaning": "very short swish for a quick cut or punch-in",
+   "vibes": [
+    "transition"
+   ],
+   "comedy": false,
+   "offset_db": -18.0,
+   "pre": false
+  },
+  "whoosh_long": {
+   "meaning": "long whoosh for a big scene change",
+   "vibes": [
+    "transition"
+   ],
+   "comedy": false,
+   "offset_db": -17.0,
+   "pre": false
+  },
+  "riser": {
+   "meaning": "tension riser that ENDS at the reveal (placed before the event time)",
+   "vibes": [
+    "tension"
+   ],
+   "comedy": false,
+   "offset_db": -18.0,
+   "pre": true
+  },
+  "drumroll": {
+   "meaning": "drum roll build-up before a reveal",
+   "vibes": [
+    "tension"
+   ],
+   "comedy": false,
+   "offset_db": -18.0,
+   "pre": true
+  },
+  "heartbeat": {
+   "meaning": "heartbeat thump pair for nervous tension",
+   "vibes": [
+    "tension",
+    "awkward"
+   ],
+   "comedy": false,
+   "offset_db": -18.0,
+   "pre": false
+  },
+  "suspense_hit": {
+   "meaning": "low suspense hit right on the reveal",
+   "vibes": [
+    "tension",
+    "shock",
+    "emphasis"
+   ],
+   "comedy": false,
+   "offset_db": -14.0,
+   "pre": false
+  },
+  "clock_tick": {
+   "meaning": "clock ticks for awkward waiting",
+   "vibes": [
+    "awkward",
+    "tension"
+   ],
+   "comedy": false,
+   "offset_db": -18.0,
+   "pre": false
+  },
+  "camera_shutter": {
+   "meaning": "camera shutter click (caught on camera)",
+   "vibes": [
+    "emphasis",
+    "cute",
+    "bro-moment"
+   ],
+   "comedy": false,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "button_click": {
+   "meaning": "UI button click",
+   "vibes": [
+    "emphasis",
+    "transition"
+   ],
+   "comedy": false,
+   "offset_db": -18.0,
+   "pre": false
+  },
+  "keyboard_typing": {
+   "meaning": "short keyboard typing burst",
+   "vibes": [
+    "awkward",
+    "emphasis"
+   ],
+   "comedy": false,
+   "offset_db": -18.0,
+   "pre": false
+  },
+  "door_knock": {
+   "meaning": "knock-knock on a door",
+   "vibes": [
+    "awkward",
+    "punchline"
+   ],
+   "comedy": false,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "level_up": {
+   "meaning": "game level-up / coin jingle",
+   "vibes": [
+    "win",
+    "cute"
+   ],
+   "comedy": false,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "coin_clink": {
+   "meaning": "coin clink",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "comedy": false,
+   "offset_db": -16.0,
+   "pre": false
+  },
+  "bloop": {
+   "meaning": "round playful bloop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "comedy": false,
+   "offset_db": -16.0,
+   "pre": false
+  }
+ },
+ "files": [
+  {
+   "file": "sfx_real/airhorn_01.wav",
+   "role": "airhorn",
+   "vibes": [
+    "win",
+    "bro-moment",
+    "emphasis"
+   ],
+   "duration": 0.76,
+   "peak_db": -3.0,
+   "rms_db": -11.31,
+   "centroid_hz": 2735,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "airhorn synth v0",
+   "pack": "own synth (stacked detuned saws, gated blasts)"
+  },
+  {
+   "file": "sfx_real/airhorn_02.wav",
+   "role": "airhorn",
+   "vibes": [
+    "win",
+    "bro-moment",
+    "emphasis"
+   ],
+   "duration": 0.91,
+   "peak_db": -3.0,
+   "rms_db": -11.88,
+   "centroid_hz": 2488,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "airhorn synth v1",
+   "pack": "own synth (stacked detuned saws, gated blasts)"
+  },
+  {
+   "file": "sfx_real/airhorn_03.wav",
+   "role": "airhorn",
+   "vibes": [
+    "win",
+    "bro-moment",
+    "emphasis"
+   ],
+   "duration": 1.0,
+   "peak_db": -3.0,
+   "rms_db": -11.93,
+   "centroid_hz": 2492,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "airhorn synth v2",
+   "pack": "own synth (stacked detuned saws, gated blasts)"
+  },
+  {
+   "file": "sfx_real/applause_01.wav",
+   "role": "applause",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 1.4,
+   "peak_db": -3.59,
+   "rms_db": -23.28,
+   "centroid_hz": 4172,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:277021_sandermotions_applause-2.wav",
+   "author": "Sandermotions",
+   "title": "277021 sandermotions applause-2.wav",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/applause_02.wav",
+   "role": "applause",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 1.4,
+   "peak_db": -3.0,
+   "rms_db": -21.9,
+   "centroid_hz": 3414,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:277021_sandermotions_applause-2.wav",
+   "author": "Sandermotions",
+   "title": "277021 sandermotions applause-2.wav",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/applause_03.wav",
+   "role": "applause",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 1.4,
+   "peak_db": -3.0,
+   "rms_db": -23.07,
+   "centroid_hz": 3336,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:277021_sandermotions_applause-2.wav",
+   "author": "Sandermotions",
+   "title": "277021 sandermotions applause-2.wav",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/applause_04.wav",
+   "role": "applause",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 1.396,
+   "peak_db": -3.37,
+   "rms_db": -25.75,
+   "centroid_hz": 2543,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Applause_i.ogg",
+   "author": "thore",
+   "title": "Applause i.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/applause_05.wav",
+   "role": "applause",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 1.392,
+   "peak_db": -3.0,
+   "rms_db": -31.06,
+   "centroid_hz": 2714,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Applause_ii.ogg",
+   "author": "thore",
+   "title": "Applause ii.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/applause_06.wav",
+   "role": "applause",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 1.258,
+   "peak_db": -5.39,
+   "rms_db": -25.0,
+   "centroid_hz": 6274,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Clapping_hurray_(cropped).oga",
+   "author": "Starlite",
+   "title": "Clapping hurray (cropped).oga",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/bloop_01.wav",
+   "role": "bloop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.315,
+   "peak_db": -3.07,
+   "rms_db": -12.21,
+   "centroid_hz": 482,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "pepSound1.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/bloop_02.wav",
+   "role": "bloop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.363,
+   "peak_db": -3.0,
+   "rms_db": -13.94,
+   "centroid_hz": 410,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "pepSound2.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/bloop_03.wav",
+   "role": "bloop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.32,
+   "peak_db": -3.33,
+   "rms_db": -12.41,
+   "centroid_hz": 666,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "pepSound3.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/bloop_04.wav",
+   "role": "bloop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.428,
+   "peak_db": -3.98,
+   "rms_db": -12.36,
+   "centroid_hz": 452,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "pepSound4.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/bloop_05.wav",
+   "role": "bloop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.428,
+   "peak_db": -3.0,
+   "rms_db": -14.29,
+   "centroid_hz": 823,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "pepSound5.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/bloop_06.wav",
+   "role": "bloop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.377,
+   "peak_db": -3.0,
+   "rms_db": -13.88,
+   "centroid_hz": 1059,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "twoTone1.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/boing_01.wav",
+   "role": "boing",
+   "vibes": [
+    "cute",
+    "punchline"
+   ],
+   "duration": 0.89,
+   "peak_db": -3.0,
+   "rms_db": -17.45,
+   "centroid_hz": 359,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "boing synth v0",
+   "pack": "own synth (wobbling pitch-glide with harmonics)"
+  },
+  {
+   "file": "sfx_real/boing_02.wav",
+   "role": "boing",
+   "vibes": [
+    "cute",
+    "punchline"
+   ],
+   "duration": 0.884,
+   "peak_db": -3.0,
+   "rms_db": -17.46,
+   "centroid_hz": 462,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "boing synth v1",
+   "pack": "own synth (wobbling pitch-glide with harmonics)"
+  },
+  {
+   "file": "sfx_real/boing_03.wav",
+   "role": "boing",
+   "vibes": [
+    "cute",
+    "punchline"
+   ],
+   "duration": 0.889,
+   "peak_db": -3.0,
+   "rms_db": -17.68,
+   "centroid_hz": 306,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "boing synth v2",
+   "pack": "own synth (wobbling pitch-glide with harmonics)"
+  },
+  {
+   "file": "sfx_real/bonk_01.wav",
+   "role": "bonk",
+   "vibes": [
+    "punchline",
+    "cute",
+    "sarcasm"
+   ],
+   "duration": 0.12,
+   "peak_db": -4.39,
+   "rms_db": -19.81,
+   "centroid_hz": 1339,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactTin_medium_000.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/bonk_02.wav",
+   "role": "bonk",
+   "vibes": [
+    "punchline",
+    "cute",
+    "sarcasm"
+   ],
+   "duration": 0.089,
+   "peak_db": -3.0,
+   "rms_db": -18.73,
+   "centroid_hz": 1479,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactTin_medium_001.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/bonk_03.wav",
+   "role": "bonk",
+   "vibes": [
+    "punchline",
+    "cute",
+    "sarcasm"
+   ],
+   "duration": 0.082,
+   "peak_db": -3.72,
+   "rms_db": -18.25,
+   "centroid_hz": 1476,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactTin_medium_002.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/bonk_04.wav",
+   "role": "bonk",
+   "vibes": [
+    "punchline",
+    "cute",
+    "sarcasm"
+   ],
+   "duration": 0.089,
+   "peak_db": -3.18,
+   "rms_db": -18.59,
+   "centroid_hz": 1721,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactTin_medium_003.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/bonk_05.wav",
+   "role": "bonk",
+   "vibes": [
+    "punchline",
+    "cute",
+    "sarcasm"
+   ],
+   "duration": 0.104,
+   "peak_db": -3.0,
+   "rms_db": -20.29,
+   "centroid_hz": 1630,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactTin_medium_004.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/bonk_06.wav",
+   "role": "bonk",
+   "vibes": [
+    "punchline",
+    "cute",
+    "sarcasm"
+   ],
+   "duration": 0.479,
+   "peak_db": -3.0,
+   "rms_db": -26.77,
+   "centroid_hz": 2618,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactPlate_light_001.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/boom_thud_01.wav",
+   "role": "boom_thud",
+   "vibes": [
+    "shock",
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 1.367,
+   "peak_db": -3.0,
+   "rms_db": -18.87,
+   "centroid_hz": 148,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "boom_thud synth v0",
+   "pack": "own synth (pitch-dropped sine + click + low noise, soft-clipped)"
+  },
+  {
+   "file": "sfx_real/boom_thud_02.wav",
+   "role": "boom_thud",
+   "vibes": [
+    "shock",
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 1.144,
+   "peak_db": -3.0,
+   "rms_db": -18.58,
+   "centroid_hz": 175,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "boom_thud synth v2",
+   "pack": "own synth (pitch-dropped sine + click + low noise, soft-clipped)"
+  },
+  {
+   "file": "sfx_real/boom_thud_03.wav",
+   "role": "boom_thud",
+   "vibes": [
+    "shock",
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 1.4,
+   "peak_db": -3.32,
+   "rms_db": -18.24,
+   "centroid_hz": 114,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "boom_thud synth v3",
+   "pack": "own synth (pitch-dropped sine + click + low noise, soft-clipped)"
+  },
+  {
+   "file": "sfx_real/button_click_01.wav",
+   "role": "button_click",
+   "vibes": [
+    "emphasis",
+    "transition"
+   ],
+   "duration": 0.024,
+   "peak_db": -4.1,
+   "rms_db": -20.41,
+   "centroid_hz": 4078,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "click_001.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/button_click_02.wav",
+   "role": "button_click",
+   "vibes": [
+    "emphasis",
+    "transition"
+   ],
+   "duration": 0.057,
+   "peak_db": -3.0,
+   "rms_db": -22.11,
+   "centroid_hz": 3811,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/ui-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "click1.ogg",
+   "pack": "Kenney - UI Audio"
+  },
+  {
+   "file": "sfx_real/button_click_03.wav",
+   "role": "button_click",
+   "vibes": [
+    "emphasis",
+    "transition"
+   ],
+   "duration": 0.076,
+   "peak_db": -3.0,
+   "rms_db": -28.96,
+   "centroid_hz": 4528,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/ui-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "click3.ogg",
+   "pack": "Kenney - UI Audio"
+  },
+  {
+   "file": "sfx_real/button_click_04.wav",
+   "role": "button_click",
+   "vibes": [
+    "emphasis",
+    "transition"
+   ],
+   "duration": 0.035,
+   "peak_db": -4.49,
+   "rms_db": -20.41,
+   "centroid_hz": 4427,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/ui-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "click5.ogg",
+   "pack": "Kenney - UI Audio"
+  },
+  {
+   "file": "sfx_real/camera_shutter_01.wav",
+   "role": "camera_shutter",
+   "vibes": [
+    "emphasis",
+    "cute",
+    "bro-moment"
+   ],
+   "duration": 0.25,
+   "peak_db": -3.29,
+   "rms_db": -27.9,
+   "centroid_hz": 3472,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Auslösegeräusch_SLR_Serienaufnahme_bis_Puffer_voll.oga",
+   "author": "Smial (talk)",
+   "title": "Auslösegeräusch SLR Serienaufnahme bis Puffer voll.oga",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/camera_shutter_02.wav",
+   "role": "camera_shutter",
+   "vibes": [
+    "emphasis",
+    "cute",
+    "bro-moment"
+   ],
+   "duration": 0.771,
+   "peak_db": -3.0,
+   "rms_db": -31.39,
+   "centroid_hz": 10911,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Holga_shuttersound.ogg",
+   "author": "Doitashimashite at Dutch Wikipedia",
+   "title": "Holga shuttersound.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/cash_register_01.wav",
+   "role": "cash_register",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "duration": 1.8,
+   "peak_db": -3.0,
+   "rms_db": -19.25,
+   "centroid_hz": 2743,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Cash_register.ogg",
+   "author": "Me",
+   "title": "Cash register.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/clock_tick_01.wav",
+   "role": "clock_tick",
+   "vibes": [
+    "awkward",
+    "tension"
+   ],
+   "duration": 2.146,
+   "peak_db": -3.0,
+   "rms_db": -26.2,
+   "centroid_hz": 1785,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg",
+   "author": "natalie",
+   "title": "Clock ticking.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/clock_tick_02.wav",
+   "role": "clock_tick",
+   "vibes": [
+    "awkward",
+    "tension"
+   ],
+   "duration": 2.143,
+   "peak_db": -3.16,
+   "rms_db": -25.86,
+   "centroid_hz": 1998,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg",
+   "author": "natalie",
+   "title": "Clock ticking.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/coin_clink_01.wav",
+   "role": "coin_clink",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "duration": 0.703,
+   "peak_db": -4.66,
+   "rms_db": -32.62,
+   "centroid_hz": 8024,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/rpg-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "handleCoins.ogg",
+   "pack": "Kenney - RPG Audio"
+  },
+  {
+   "file": "sfx_real/coin_clink_02.wav",
+   "role": "coin_clink",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "duration": 0.312,
+   "peak_db": -4.1,
+   "rms_db": -26.62,
+   "centroid_hz": 7302,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/rpg-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "handleCoins2.ogg",
+   "pack": "Kenney - RPG Audio"
+  },
+  {
+   "file": "sfx_real/coin_clink_03.wav",
+   "role": "coin_clink",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "duration": 0.116,
+   "peak_db": -3.0,
+   "rms_db": -26.57,
+   "centroid_hz": 6583,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/casino-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "chips-collide-1.ogg",
+   "pack": "Kenney - Casino Audio 1.1"
+  },
+  {
+   "file": "sfx_real/coin_clink_04.wav",
+   "role": "coin_clink",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "duration": 0.138,
+   "peak_db": -3.0,
+   "rms_db": -29.5,
+   "centroid_hz": 6616,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/casino-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "chips-collide-2.ogg",
+   "pack": "Kenney - Casino Audio 1.1"
+  },
+  {
+   "file": "sfx_real/coin_clink_05.wav",
+   "role": "coin_clink",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "duration": 0.114,
+   "peak_db": -3.0,
+   "rms_db": -29.35,
+   "centroid_hz": 6961,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/casino-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "chips-collide-3.ogg",
+   "pack": "Kenney - Casino Audio 1.1"
+  },
+  {
+   "file": "sfx_real/coin_clink_06.wav",
+   "role": "coin_clink",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "duration": 0.121,
+   "peak_db": -3.0,
+   "rms_db": -32.85,
+   "centroid_hz": 6878,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/casino-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "chips-collide-4.ogg",
+   "pack": "Kenney - Casino Audio 1.1"
+  },
+  {
+   "file": "sfx_real/coin_clink_07.wav",
+   "role": "coin_clink",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "duration": 1.07,
+   "peak_db": -9.9,
+   "rms_db": -29.86,
+   "centroid_hz": 11595,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Coin_dropped_on_wooden_floor.ogg",
+   "author": "ezwa",
+   "title": "Coin dropped on wooden floor.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/coin_clink_08.wav",
+   "role": "coin_clink",
+   "vibes": [
+    "win",
+    "bro-moment"
+   ],
+   "duration": 0.472,
+   "peak_db": -4.63,
+   "rms_db": -30.83,
+   "centroid_hz": 7752,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Coins_dropped_in_metallic_moneybox.ogg",
+   "author": "ezwa",
+   "title": "Coins dropped in metallic moneybox.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/crickets_01.wav",
+   "role": "crickets",
+   "vibes": [
+    "awkward",
+    "sarcasm",
+    "cringe"
+   ],
+   "duration": 2.4,
+   "peak_db": -3.01,
+   "rms_db": -17.38,
+   "centroid_hz": 4993,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "crickets synth v0",
+   "pack": "own synth (gated 4-5 kHz pulse trains)"
+  },
+  {
+   "file": "sfx_real/crickets_02.wav",
+   "role": "crickets",
+   "vibes": [
+    "awkward",
+    "sarcasm",
+    "cringe"
+   ],
+   "duration": 2.4,
+   "peak_db": -3.02,
+   "rms_db": -16.42,
+   "centroid_hz": 4746,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "crickets synth v1",
+   "pack": "own synth (gated 4-5 kHz pulse trains)"
+  },
+  {
+   "file": "sfx_real/crickets_03.wav",
+   "role": "crickets",
+   "vibes": [
+    "awkward",
+    "sarcasm",
+    "cringe"
+   ],
+   "duration": 2.4,
+   "peak_db": -3.0,
+   "rms_db": -17.38,
+   "centroid_hz": 5242,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "crickets synth v2",
+   "pack": "own synth (gated 4-5 kHz pulse trains)"
+  },
+  {
+   "file": "sfx_real/crowd_boo_01.wav",
+   "role": "crowd_boo",
+   "vibes": [
+    "fail",
+    "cringe"
+   ],
+   "duration": 2.195,
+   "peak_db": -3.0,
+   "rms_db": -16.38,
+   "centroid_hz": 2437,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Soundgoats_-_Audience_Booing.wav",
+   "author": "Brendon",
+   "title": "Soundgoats - Audience Booing.wav",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/cymbal_crash_01.wav",
+   "role": "cymbal_crash",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 1.7,
+   "peak_db": -3.0,
+   "rms_db": -19.99,
+   "centroid_hz": 3477,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:CrashCymbalSample.ogg",
+   "author": "RyGuy 8======D",
+   "title": "CrashCymbalSample.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/ding_pos_01.wav",
+   "role": "ding_pos",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 0.524,
+   "peak_db": -1.0,
+   "rms_db": -15.3,
+   "centroid_hz": 2969,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "confirmation_002.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/ding_pos_02.wav",
+   "role": "ding_pos",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 0.483,
+   "peak_db": -1.0,
+   "rms_db": -11.87,
+   "centroid_hz": 1362,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "confirmation_004.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/ding_pos_03.wav",
+   "role": "ding_pos",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 0.568,
+   "peak_db": -1.0,
+   "rms_db": -21.5,
+   "centroid_hz": 465,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactBell_heavy_002.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/ding_pos_04.wav",
+   "role": "ding_pos",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 0.52,
+   "peak_db": -1.0,
+   "rms_db": -20.85,
+   "centroid_hz": 762,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactBell_heavy_003.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/ding_pos_05.wav",
+   "role": "ding_pos",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 0.244,
+   "peak_db": -1.0,
+   "rms_db": -19.07,
+   "centroid_hz": 1990,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "glass_001.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/ding_pos_06.wav",
+   "role": "ding_pos",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 0.286,
+   "peak_db": -1.0,
+   "rms_db": -12.38,
+   "centroid_hz": 680,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "confirmation_001.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/ding_pos_07.wav",
+   "role": "ding_pos",
+   "vibes": [
+    "win",
+    "emphasis"
+   ],
+   "duration": 0.316,
+   "peak_db": -1.0,
+   "rms_db": -15.37,
+   "centroid_hz": 3968,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "confirmation_003.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/door_knock_01.wav",
+   "role": "door_knock",
+   "vibes": [
+    "awkward",
+    "punchline"
+   ],
+   "duration": 0.321,
+   "peak_db": -3.1,
+   "rms_db": -22.73,
+   "centroid_hz": 611,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (composite of impactWood_light_00x)",
+   "title": "knock composite v0",
+   "pack": "Kenney - Impact Sounds 1.0 (composite)"
+  },
+  {
+   "file": "sfx_real/door_knock_02.wav",
+   "role": "door_knock",
+   "vibes": [
+    "awkward",
+    "punchline"
+   ],
+   "duration": 0.51,
+   "peak_db": -3.0,
+   "rms_db": -22.63,
+   "centroid_hz": 854,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (composite of impactWood_light_00x)",
+   "title": "knock composite v1",
+   "pack": "Kenney - Impact Sounds 1.0 (composite)"
+  },
+  {
+   "file": "sfx_real/door_knock_03.wav",
+   "role": "door_knock",
+   "vibes": [
+    "awkward",
+    "punchline"
+   ],
+   "duration": 0.673,
+   "peak_db": -3.16,
+   "rms_db": -23.34,
+   "centroid_hz": 681,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (composite of impactWood_light_00x)",
+   "title": "knock composite v2",
+   "pack": "Kenney - Impact Sounds 1.0 (composite)"
+  },
+  {
+   "file": "sfx_real/door_knock_04.wav",
+   "role": "door_knock",
+   "vibes": [
+    "awkward",
+    "punchline"
+   ],
+   "duration": 0.619,
+   "peak_db": -3.0,
+   "rms_db": -23.81,
+   "centroid_hz": 730,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (composite of impactWood_light_00x)",
+   "title": "knock composite v3",
+   "pack": "Kenney - Impact Sounds 1.0 (composite)"
+  },
+  {
+   "file": "sfx_real/door_knock_05.wav",
+   "role": "door_knock",
+   "vibes": [
+    "awkward",
+    "punchline"
+   ],
+   "duration": 0.921,
+   "peak_db": -4.35,
+   "rms_db": -23.83,
+   "centroid_hz": 8092,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Door_knocker_audio.ogg",
+   "author": "Mx. Granger",
+   "title": "Door knocker audio.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/door_knock_06.wav",
+   "role": "door_knock",
+   "vibes": [
+    "awkward",
+    "punchline"
+   ],
+   "duration": 1.106,
+   "peak_db": -3.0,
+   "rms_db": -32.25,
+   "centroid_hz": 765,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Knock_on_door.wav",
+   "author": "Asud12",
+   "title": "Knock on door.wav",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/door_knock_07.wav",
+   "role": "door_knock",
+   "vibes": [
+    "awkward",
+    "punchline"
+   ],
+   "duration": 0.941,
+   "peak_db": -3.0,
+   "rms_db": -26.35,
+   "centroid_hz": 521,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg",
+   "author": "stephan",
+   "title": "Knocking on wood or door.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/dramatic_sting_01.wav",
+   "role": "dramatic_sting",
+   "vibes": [
+    "tension",
+    "shock",
+    "punchline"
+   ],
+   "duration": 2.3,
+   "peak_db": -3.0,
+   "rms_db": -19.09,
+   "centroid_hz": 1128,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "dramatic_sting synth v0",
+   "pack": "own synth (two low brass-like saw hits, falling fourth/fifth)"
+  },
+  {
+   "file": "sfx_real/dramatic_sting_02.wav",
+   "role": "dramatic_sting",
+   "vibes": [
+    "tension",
+    "shock",
+    "punchline"
+   ],
+   "duration": 2.3,
+   "peak_db": -3.34,
+   "rms_db": -18.72,
+   "centroid_hz": 1120,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "dramatic_sting synth v1",
+   "pack": "own synth (two low brass-like saw hits, falling fourth/fifth)"
+  },
+  {
+   "file": "sfx_real/dramatic_sting_03.wav",
+   "role": "dramatic_sting",
+   "vibes": [
+    "tension",
+    "shock",
+    "punchline"
+   ],
+   "duration": 0.932,
+   "peak_db": -3.82,
+   "rms_db": -18.24,
+   "centroid_hz": 1898,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Orchestra_Hit_-_Sound_Canvas.ogg",
+   "author": "Mckuhei",
+   "title": "Orchestra Hit - Sound Canvas.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/drumroll_01.wav",
+   "role": "drumroll",
+   "vibes": [
+    "tension"
+   ],
+   "duration": 3.0,
+   "peak_db": -3.0,
+   "rms_db": -19.43,
+   "centroid_hz": 4808,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Drum_Roll_Intro.ogg",
+   "author": "Iwan Sounds and DIY",
+   "title": "Drum Roll Intro.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/error_buzzer_01.wav",
+   "role": "error_buzzer",
+   "vibes": [
+    "fail",
+    "cringe"
+   ],
+   "duration": 1.2,
+   "peak_db": -3.0,
+   "rms_db": -12.67,
+   "centroid_hz": 2205,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Buzzer.wav",
+   "author": "David Pride",
+   "title": "Buzzer.wav",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/error_buzzer_02.wav",
+   "role": "error_buzzer",
+   "vibes": [
+    "fail",
+    "cringe"
+   ],
+   "duration": 1.0,
+   "peak_db": -3.0,
+   "rms_db": -13.39,
+   "centroid_hz": 3445,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Buzzer.ogg",
+   "author": "BlastOButter42",
+   "title": "Buzzer.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/error_buzzer_03.wav",
+   "role": "error_buzzer",
+   "vibes": [
+    "fail",
+    "cringe"
+   ],
+   "duration": 1.001,
+   "peak_db": -3.9,
+   "rms_db": -17.53,
+   "centroid_hz": 1196,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Buzzer_2013_01_24.ogg",
+   "author": "Cqeme",
+   "title": "Buzzer 2013 01 24.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/error_ping_01.wav",
+   "role": "error_ping",
+   "vibes": [
+    "cringe",
+    "fail",
+    "sarcasm"
+   ],
+   "duration": 0.158,
+   "peak_db": -3.0,
+   "rms_db": -20.48,
+   "centroid_hz": 7309,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "error_001.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/error_ping_02.wav",
+   "role": "error_ping",
+   "vibes": [
+    "cringe",
+    "fail",
+    "sarcasm"
+   ],
+   "duration": 0.165,
+   "peak_db": -3.0,
+   "rms_db": -21.43,
+   "centroid_hz": 8946,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "error_002.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/error_ping_03.wav",
+   "role": "error_ping",
+   "vibes": [
+    "cringe",
+    "fail",
+    "sarcasm"
+   ],
+   "duration": 0.336,
+   "peak_db": -3.0,
+   "rms_db": -20.71,
+   "centroid_hz": 5713,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "error_003.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/error_ping_04.wav",
+   "role": "error_ping",
+   "vibes": [
+    "cringe",
+    "fail",
+    "sarcasm"
+   ],
+   "duration": 0.104,
+   "peak_db": -3.5,
+   "rms_db": -16.94,
+   "centroid_hz": 3569,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "error_004.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/error_ping_05.wav",
+   "role": "error_ping",
+   "vibes": [
+    "cringe",
+    "fail",
+    "sarcasm"
+   ],
+   "duration": 0.168,
+   "peak_db": -5.93,
+   "rms_db": -19.29,
+   "centroid_hz": 1373,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "error_005.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/error_ping_06.wav",
+   "role": "error_ping",
+   "vibes": [
+    "cringe",
+    "fail",
+    "sarcasm"
+   ],
+   "duration": 0.225,
+   "peak_db": -8.41,
+   "rms_db": -19.67,
+   "centroid_hz": 1509,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "error_006.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/fail_blip_01.wav",
+   "role": "fail_blip",
+   "vibes": [
+    "fail",
+    "cringe",
+    "cute"
+   ],
+   "duration": 0.577,
+   "peak_db": -3.77,
+   "rms_db": -10.54,
+   "centroid_hz": 216,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "lowDown.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/fail_blip_02.wav",
+   "role": "fail_blip",
+   "vibes": [
+    "fail",
+    "cringe",
+    "cute"
+   ],
+   "duration": 0.864,
+   "peak_db": -3.42,
+   "rms_db": -11.94,
+   "centroid_hz": 226,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "lowThreeTone.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/fail_blip_03.wav",
+   "role": "fail_blip",
+   "vibes": [
+    "fail",
+    "cringe",
+    "cute"
+   ],
+   "duration": 0.361,
+   "peak_db": -3.0,
+   "rms_db": -12.95,
+   "centroid_hz": 1216,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "phaserDown1.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/fail_blip_04.wav",
+   "role": "fail_blip",
+   "vibes": [
+    "fail",
+    "cringe",
+    "cute"
+   ],
+   "duration": 0.263,
+   "peak_db": -3.0,
+   "rms_db": -16.25,
+   "centroid_hz": 1087,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "phaserDown2.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/fail_blip_05.wav",
+   "role": "fail_blip",
+   "vibes": [
+    "fail",
+    "cringe",
+    "cute"
+   ],
+   "duration": 0.423,
+   "peak_db": -3.0,
+   "rms_db": -13.0,
+   "centroid_hz": 964,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "phaserDown3.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/fail_blip_06.wav",
+   "role": "fail_blip",
+   "vibes": [
+    "fail",
+    "cringe",
+    "cute"
+   ],
+   "duration": 1.24,
+   "peak_db": -3.55,
+   "rms_db": -14.01,
+   "centroid_hz": 1453,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "zapThreeToneDown.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/fail_blip_07.wav",
+   "role": "fail_blip",
+   "vibes": [
+    "fail",
+    "cringe",
+    "cute"
+   ],
+   "duration": 0.378,
+   "peak_db": -3.0,
+   "rms_db": -11.92,
+   "centroid_hz": 1216,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "highDown.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/fail_trombone_01.wav",
+   "role": "fail_trombone",
+   "vibes": [
+    "fail",
+    "sarcasm"
+   ],
+   "duration": 2.343,
+   "peak_db": -3.0,
+   "rms_db": -12.1,
+   "centroid_hz": 1986,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "fail_trombone synth v0",
+   "pack": "own synth (four falling saw notes, wah filter, bent last note)"
+  },
+  {
+   "file": "sfx_real/fail_trombone_02.wav",
+   "role": "fail_trombone",
+   "vibes": [
+    "fail",
+    "sarcasm"
+   ],
+   "duration": 2.067,
+   "peak_db": -3.0,
+   "rms_db": -12.14,
+   "centroid_hz": 1964,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "fail_trombone synth v1",
+   "pack": "own synth (four falling saw notes, wah filter, bent last note)"
+  },
+  {
+   "file": "sfx_real/fail_trombone_03.wav",
+   "role": "fail_trombone",
+   "vibes": [
+    "fail",
+    "sarcasm"
+   ],
+   "duration": 1.881,
+   "peak_db": -3.0,
+   "rms_db": -12.19,
+   "centroid_hz": 2159,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "fail_trombone synth v2",
+   "pack": "own synth (four falling saw notes, wah filter, bent last note)"
+  },
+  {
+   "file": "sfx_real/glass_break_01.wav",
+   "role": "glass_break",
+   "vibes": [
+    "shock",
+    "fail"
+   ],
+   "duration": 0.238,
+   "peak_db": -5.67,
+   "rms_db": -25.04,
+   "centroid_hz": 1473,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactGlass_heavy_000.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/glass_break_02.wav",
+   "role": "glass_break",
+   "vibes": [
+    "shock",
+    "fail"
+   ],
+   "duration": 0.202,
+   "peak_db": -6.6,
+   "rms_db": -24.25,
+   "centroid_hz": 1470,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactGlass_heavy_001.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/glass_break_03.wav",
+   "role": "glass_break",
+   "vibes": [
+    "shock",
+    "fail"
+   ],
+   "duration": 0.241,
+   "peak_db": -4.58,
+   "rms_db": -25.14,
+   "centroid_hz": 1724,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactGlass_heavy_002.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/heartbeat_01.wav",
+   "role": "heartbeat",
+   "vibes": [
+    "tension",
+    "awkward"
+   ],
+   "duration": 1.292,
+   "peak_db": -3.0,
+   "rms_db": -19.16,
+   "centroid_hz": 198,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "heartbeat synth v0",
+   "pack": "own synth (pitch-dropped sine thumps, lub-dub x2)"
+  },
+  {
+   "file": "sfx_real/heartbeat_02.wav",
+   "role": "heartbeat",
+   "vibes": [
+    "tension",
+    "awkward"
+   ],
+   "duration": 1.135,
+   "peak_db": -3.01,
+   "rms_db": -18.61,
+   "centroid_hz": 213,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "heartbeat synth v1",
+   "pack": "own synth (pitch-dropped sine thumps, lub-dub x2)"
+  },
+  {
+   "file": "sfx_real/heartbeat_03.wav",
+   "role": "heartbeat",
+   "vibes": [
+    "tension",
+    "awkward"
+   ],
+   "duration": 1.006,
+   "peak_db": -3.0,
+   "rms_db": -18.07,
+   "centroid_hz": 201,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "heartbeat synth v2",
+   "pack": "own synth (pitch-dropped sine thumps, lub-dub x2)"
+  },
+  {
+   "file": "sfx_real/heartbeat_04.wav",
+   "role": "heartbeat",
+   "vibes": [
+    "tension",
+    "awkward"
+   ],
+   "duration": 2.174,
+   "peak_db": -3.02,
+   "rms_db": -17.68,
+   "centroid_hz": 97,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Heartbeat_mitral_valve_150_bpm.ogg",
+   "author": "ezwa",
+   "title": "Heartbeat mitral valve 150 bpm.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/keyboard_typing_01.wav",
+   "role": "keyboard_typing",
+   "vibes": [
+    "awkward",
+    "emphasis"
+   ],
+   "duration": 0.91,
+   "peak_db": -3.0,
+   "rms_db": -25.86,
+   "centroid_hz": 5555,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/ui-audio",
+   "author": "Kenney Vleugels (composite of click/switch)",
+   "title": "typing composite v0",
+   "pack": "Kenney - UI Audio (composite)"
+  },
+  {
+   "file": "sfx_real/keyboard_typing_02.wav",
+   "role": "keyboard_typing",
+   "vibes": [
+    "awkward",
+    "emphasis"
+   ],
+   "duration": 1.296,
+   "peak_db": -8.32,
+   "rms_db": -28.51,
+   "centroid_hz": 8510,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/ui-audio",
+   "author": "Kenney Vleugels (composite of click/switch)",
+   "title": "typing composite v1",
+   "pack": "Kenney - UI Audio (composite)"
+  },
+  {
+   "file": "sfx_real/keyboard_typing_03.wav",
+   "role": "keyboard_typing",
+   "vibes": [
+    "awkward",
+    "emphasis"
+   ],
+   "duration": 0.732,
+   "peak_db": -4.12,
+   "rms_db": -25.83,
+   "centroid_hz": 5178,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/ui-audio",
+   "author": "Kenney Vleugels (composite of click/switch)",
+   "title": "typing composite v2",
+   "pack": "Kenney - UI Audio (composite)"
+  },
+  {
+   "file": "sfx_real/keyboard_typing_04.wav",
+   "role": "keyboard_typing",
+   "vibes": [
+    "awkward",
+    "emphasis"
+   ],
+   "duration": 1.127,
+   "peak_db": -3.0,
+   "rms_db": -26.69,
+   "centroid_hz": 5544,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/ui-audio",
+   "author": "Kenney Vleugels (composite of click/switch)",
+   "title": "typing composite v3",
+   "pack": "Kenney - UI Audio (composite)"
+  },
+  {
+   "file": "sfx_real/keyboard_typing_05.wav",
+   "role": "keyboard_typing",
+   "vibes": [
+    "awkward",
+    "emphasis"
+   ],
+   "duration": 1.4,
+   "peak_db": -3.0,
+   "rms_db": -25.26,
+   "centroid_hz": 5869,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Typing_-_Model_F_122_1984.ogg",
+   "author": "Raymangold22",
+   "title": "Typing - Model F 122 1984.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/keyboard_typing_06.wav",
+   "role": "keyboard_typing",
+   "vibes": [
+    "awkward",
+    "emphasis"
+   ],
+   "duration": 1.4,
+   "peak_db": -3.0,
+   "rms_db": -28.13,
+   "centroid_hz": 6065,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Typing_-_Model_F_122_1984.ogg",
+   "author": "Raymangold22",
+   "title": "Typing - Model F 122 1984.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/keyboard_typing_07.wav",
+   "role": "keyboard_typing",
+   "vibes": [
+    "awkward",
+    "emphasis"
+   ],
+   "duration": 1.4,
+   "peak_db": -3.14,
+   "rms_db": -25.17,
+   "centroid_hz": 5118,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Typing_-_Model_M13_1999.ogg",
+   "author": "Raymangold22",
+   "title": "Typing - Model M13 1999.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/keyboard_typing_08.wav",
+   "role": "keyboard_typing",
+   "vibes": [
+    "awkward",
+    "emphasis"
+   ],
+   "duration": 1.4,
+   "peak_db": -4.18,
+   "rms_db": -25.74,
+   "centroid_hz": 4846,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Typing_-_Model_M_1986.ogg",
+   "author": "Raymangold22",
+   "title": "Typing - Model M 1986.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/kiss_01.wav",
+   "role": "kiss",
+   "vibes": [
+    "cute"
+   ],
+   "duration": 0.8,
+   "peak_db": -3.0,
+   "rms_db": -21.8,
+   "centroid_hz": 4141,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Kiss_Pop.ogg",
+   "author": "Nathan Smith (me)",
+   "title": "Kiss Pop.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/level_up_01.wav",
+   "role": "level_up",
+   "vibes": [
+    "win",
+    "cute"
+   ],
+   "duration": 0.963,
+   "peak_db": -3.2,
+   "rms_db": -16.35,
+   "centroid_hz": 2995,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "powerUp1.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/level_up_02.wav",
+   "role": "level_up",
+   "vibes": [
+    "win",
+    "cute"
+   ],
+   "duration": 0.871,
+   "peak_db": -3.0,
+   "rms_db": -17.58,
+   "centroid_hz": 4092,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "powerUp3.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/level_up_03.wav",
+   "role": "level_up",
+   "vibes": [
+    "win",
+    "cute"
+   ],
+   "duration": 0.248,
+   "peak_db": -3.0,
+   "rms_db": -16.06,
+   "centroid_hz": 5746,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "powerUp5.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/level_up_04.wav",
+   "role": "level_up",
+   "vibes": [
+    "win",
+    "cute"
+   ],
+   "duration": 0.27,
+   "peak_db": -3.01,
+   "rms_db": -15.08,
+   "centroid_hz": 4592,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "powerUp8.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/level_up_05.wav",
+   "role": "level_up",
+   "vibes": [
+    "win",
+    "cute"
+   ],
+   "duration": 0.446,
+   "peak_db": -3.0,
+   "rms_db": -14.76,
+   "centroid_hz": 3709,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "powerUp11.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/level_up_06.wav",
+   "role": "level_up",
+   "vibes": [
+    "win",
+    "cute"
+   ],
+   "duration": 0.504,
+   "peak_db": -7.65,
+   "rms_db": -16.43,
+   "centroid_hz": 811,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "threeTone1.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/punch_hit_01.wav",
+   "role": "punch_hit",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 0.181,
+   "peak_db": -1.0,
+   "rms_db": -17.69,
+   "centroid_hz": 224,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactWood_medium_000.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/punch_hit_02.wav",
+   "role": "punch_hit",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 0.181,
+   "peak_db": -1.0,
+   "rms_db": -17.43,
+   "centroid_hz": 215,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactWood_medium_001.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/punch_hit_03.wav",
+   "role": "punch_hit",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 0.22,
+   "peak_db": -1.0,
+   "rms_db": -19.39,
+   "centroid_hz": 262,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactWood_medium_002.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/punch_hit_04.wav",
+   "role": "punch_hit",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 0.181,
+   "peak_db": -1.0,
+   "rms_db": -18.4,
+   "centroid_hz": 241,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactWood_medium_003.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/punch_hit_05.wav",
+   "role": "punch_hit",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 0.22,
+   "peak_db": -1.0,
+   "rms_db": -19.14,
+   "centroid_hz": 225,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactWood_medium_004.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/punch_hit_06.wav",
+   "role": "punch_hit",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 0.41,
+   "peak_db": -1.0,
+   "rms_db": -19.17,
+   "centroid_hz": 748,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactPlank_medium_002.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/punch_hit_07.wav",
+   "role": "punch_hit",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 0.375,
+   "peak_db": -1.0,
+   "rms_db": -24.07,
+   "centroid_hz": 902,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactPlank_medium_004.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/punch_hit_08.wav",
+   "role": "punch_hit",
+   "vibes": [
+    "punchline",
+    "emphasis"
+   ],
+   "duration": 0.174,
+   "peak_db": -1.0,
+   "rms_db": -18.04,
+   "centroid_hz": 137,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/impact-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "impactWood_heavy_003.ogg",
+   "pack": "Kenney - Impact Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/record_scratch_01.wav",
+   "role": "record_scratch",
+   "vibes": [
+    "awkward",
+    "shock",
+    "sarcasm"
+   ],
+   "duration": 0.516,
+   "peak_db": -3.0,
+   "rms_db": -14.6,
+   "centroid_hz": 2952,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "record_scratch synth v0",
+   "pack": "own synth (scratch noise burst then chord with tape-stop slowdown)"
+  },
+  {
+   "file": "sfx_real/record_scratch_02.wav",
+   "role": "record_scratch",
+   "vibes": [
+    "awkward",
+    "shock",
+    "sarcasm"
+   ],
+   "duration": 0.463,
+   "peak_db": -3.15,
+   "rms_db": -14.35,
+   "centroid_hz": 2178,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "record_scratch synth v1",
+   "pack": "own synth (scratch noise burst then chord with tape-stop slowdown)"
+  },
+  {
+   "file": "sfx_real/record_scratch_03.wav",
+   "role": "record_scratch",
+   "vibes": [
+    "awkward",
+    "shock",
+    "sarcasm"
+   ],
+   "duration": 0.56,
+   "peak_db": -3.0,
+   "rms_db": -14.94,
+   "centroid_hz": 3956,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "record_scratch synth v2",
+   "pack": "own synth (scratch noise burst then chord with tape-stop slowdown)"
+  },
+  {
+   "file": "sfx_real/riser_01.wav",
+   "role": "riser",
+   "vibes": [
+    "tension"
+   ],
+   "duration": 2.022,
+   "peak_db": -3.0,
+   "rms_db": -22.71,
+   "centroid_hz": 3930,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "riser synth v0",
+   "pack": "own synth (band-swept noise / saw sweep / reverse-cymbal swell / pulsing stack)"
+  },
+  {
+   "file": "sfx_real/riser_02.wav",
+   "role": "riser",
+   "vibes": [
+    "tension"
+   ],
+   "duration": 2.67,
+   "peak_db": -3.0,
+   "rms_db": -19.77,
+   "centroid_hz": 5066,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "riser synth v1",
+   "pack": "own synth (band-swept noise / saw sweep / reverse-cymbal swell / pulsing stack)"
+  },
+  {
+   "file": "sfx_real/riser_03.wav",
+   "role": "riser",
+   "vibes": [
+    "tension"
+   ],
+   "duration": 1.689,
+   "peak_db": -3.18,
+   "rms_db": -22.53,
+   "centroid_hz": 8607,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "riser synth v2",
+   "pack": "own synth (band-swept noise / saw sweep / reverse-cymbal swell / pulsing stack)"
+  },
+  {
+   "file": "sfx_real/riser_04.wav",
+   "role": "riser",
+   "vibes": [
+    "tension"
+   ],
+   "duration": 2.382,
+   "peak_db": -5.49,
+   "rms_db": -20.12,
+   "centroid_hz": 1937,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "riser synth v3",
+   "pack": "own synth (band-swept noise / saw sweep / reverse-cymbal swell / pulsing stack)"
+  },
+  {
+   "file": "sfx_real/sigh_01.wav",
+   "role": "sigh",
+   "vibes": [
+    "fail",
+    "awkward"
+   ],
+   "duration": 0.725,
+   "peak_db": -3.0,
+   "rms_db": -18.21,
+   "centroid_hz": 3335,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Four_sighs.ogg",
+   "author": "ezwa",
+   "title": "Four sighs.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/sigh_02.wav",
+   "role": "sigh",
+   "vibes": [
+    "fail",
+    "awkward"
+   ],
+   "duration": 0.617,
+   "peak_db": -3.0,
+   "rms_db": -19.39,
+   "centroid_hz": 3425,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Four_sighs.ogg",
+   "author": "ezwa",
+   "title": "Four sighs.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/sigh_03.wav",
+   "role": "sigh",
+   "vibes": [
+    "fail",
+    "awkward"
+   ],
+   "duration": 0.968,
+   "peak_db": -3.0,
+   "rms_db": -18.7,
+   "centroid_hz": 3576,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Four_sighs.ogg",
+   "author": "ezwa",
+   "title": "Four sighs.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/sigh_04.wav",
+   "role": "sigh",
+   "vibes": [
+    "fail",
+    "awkward"
+   ],
+   "duration": 0.599,
+   "peak_db": -8.0,
+   "rms_db": -21.66,
+   "centroid_hz": 4452,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Three_sighs.ogg",
+   "author": "ezwa",
+   "title": "Three sighs.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/sigh_05.wav",
+   "role": "sigh",
+   "vibes": [
+    "fail",
+    "awkward"
+   ],
+   "duration": 0.863,
+   "peak_db": -3.0,
+   "rms_db": -22.64,
+   "centroid_hz": 4951,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Three_sighs.ogg",
+   "author": "ezwa",
+   "title": "Three sighs.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/sigh_06.wav",
+   "role": "sigh",
+   "vibes": [
+    "fail",
+    "awkward"
+   ],
+   "duration": 0.65,
+   "peak_db": -7.26,
+   "rms_db": -21.81,
+   "centroid_hz": 3457,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Three_sighs.ogg",
+   "author": "ezwa",
+   "title": "Three sighs.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/sigh_07.wav",
+   "role": "sigh",
+   "vibes": [
+    "fail",
+    "awkward"
+   ],
+   "duration": 2.0,
+   "peak_db": -6.0,
+   "rms_db": -26.64,
+   "centroid_hz": 2561,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hm_and_sigh.ogg",
+   "author": "ezwa",
+   "title": "Hm and sigh.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/slide_whistle_01.wav",
+   "role": "slide_whistle",
+   "vibes": [
+    "cute",
+    "fail",
+    "awkward"
+   ],
+   "duration": 0.9,
+   "peak_db": -3.0,
+   "rms_db": -7.24,
+   "centroid_hz": 1079,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "slide_whistle synth v0",
+   "pack": "own synth (glissando sine with 6.5 Hz vibrato)"
+  },
+  {
+   "file": "sfx_real/slide_whistle_02.wav",
+   "role": "slide_whistle",
+   "vibes": [
+    "cute",
+    "fail",
+    "awkward"
+   ],
+   "duration": 1.2,
+   "peak_db": -3.02,
+   "rms_db": -7.06,
+   "centroid_hz": 1640,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "slide_whistle synth v2",
+   "pack": "own synth (glissando sine with 6.5 Hz vibrato)"
+  },
+  {
+   "file": "sfx_real/slide_whistle_03.wav",
+   "role": "slide_whistle",
+   "vibes": [
+    "cute",
+    "fail",
+    "awkward"
+   ],
+   "duration": 1.4,
+   "peak_db": -3.01,
+   "rms_db": -7.01,
+   "centroid_hz": 1012,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "slide_whistle synth v3",
+   "pack": "own synth (glissando sine with 6.5 Hz vibrato)"
+  },
+  {
+   "file": "sfx_real/sticker_pop_01.wav",
+   "role": "sticker_pop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.057,
+   "peak_db": -1.0,
+   "rms_db": -17.01,
+   "centroid_hz": 3535,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "drop_001.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/sticker_pop_02.wav",
+   "role": "sticker_pop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.089,
+   "peak_db": -1.0,
+   "rms_db": -15.32,
+   "centroid_hz": 826,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "drop_002.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/sticker_pop_03.wav",
+   "role": "sticker_pop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.091,
+   "peak_db": -1.0,
+   "rms_db": -15.23,
+   "centroid_hz": 732,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "drop_003.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/sticker_pop_04.wav",
+   "role": "sticker_pop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.126,
+   "peak_db": -1.0,
+   "rms_db": -15.72,
+   "centroid_hz": 1181,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "drop_004.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/sticker_pop_05.wav",
+   "role": "sticker_pop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.09,
+   "peak_db": -1.0,
+   "rms_db": -21.11,
+   "centroid_hz": 3936,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "pluck_001.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/sticker_pop_06.wav",
+   "role": "sticker_pop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.117,
+   "peak_db": -1.0,
+   "rms_db": -21.92,
+   "centroid_hz": 3577,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "pluck_002.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/sticker_pop_07.wav",
+   "role": "sticker_pop",
+   "vibes": [
+    "cute",
+    "emphasis"
+   ],
+   "duration": 0.202,
+   "peak_db": -1.0,
+   "rms_db": -12.48,
+   "centroid_hz": 1188,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/interface-sounds",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "select_006.ogg",
+   "pack": "Kenney - Interface Sounds 1.0"
+  },
+  {
+   "file": "sfx_real/suspense_hit_01.wav",
+   "role": "suspense_hit",
+   "vibes": [
+    "tension",
+    "shock",
+    "emphasis"
+   ],
+   "duration": 2.0,
+   "peak_db": -3.04,
+   "rms_db": -21.41,
+   "centroid_hz": 596,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "suspense_hit synth v0",
+   "pack": "own synth (detuned low saws + sub + noise burst)"
+  },
+  {
+   "file": "sfx_real/suspense_hit_02.wav",
+   "role": "suspense_hit",
+   "vibes": [
+    "tension",
+    "shock",
+    "emphasis"
+   ],
+   "duration": 2.0,
+   "peak_db": -3.0,
+   "rms_db": -21.71,
+   "centroid_hz": 670,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "suspense_hit synth v1",
+   "pack": "own synth (detuned low saws + sub + noise burst)"
+  },
+  {
+   "file": "sfx_real/suspense_hit_03.wav",
+   "role": "suspense_hit",
+   "vibes": [
+    "tension",
+    "shock",
+    "emphasis"
+   ],
+   "duration": 2.0,
+   "peak_db": -3.19,
+   "rms_db": -21.2,
+   "centroid_hz": 754,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "suspense_hit synth v2",
+   "pack": "own synth (detuned low saws + sub + noise burst)"
+  },
+  {
+   "file": "sfx_real/swoosh_short_01.wav",
+   "role": "swoosh_short",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.106,
+   "peak_db": -3.0,
+   "rms_db": -17.58,
+   "centroid_hz": 1945,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-1.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/swoosh_short_02.wav",
+   "role": "swoosh_short",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.083,
+   "peak_db": -3.22,
+   "rms_db": -16.66,
+   "centroid_hz": 1521,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-2.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/swoosh_short_03.wav",
+   "role": "swoosh_short",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.106,
+   "peak_db": -4.84,
+   "rms_db": -17.66,
+   "centroid_hz": 1565,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-4.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/swoosh_short_04.wav",
+   "role": "swoosh_short",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.101,
+   "peak_db": -4.32,
+   "rms_db": -17.46,
+   "centroid_hz": 1621,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-5.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/swoosh_short_05.wav",
+   "role": "swoosh_short",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.104,
+   "peak_db": -4.58,
+   "rms_db": -17.6,
+   "centroid_hz": 1676,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-6.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/swoosh_short_06.wav",
+   "role": "swoosh_short",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.093,
+   "peak_db": -3.0,
+   "rms_db": -17.3,
+   "centroid_hz": 1963,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-10.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/swoosh_short_07.wav",
+   "role": "swoosh_short",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.081,
+   "peak_db": -4.29,
+   "rms_db": -16.53,
+   "centroid_hz": 1870,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-11.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/swoosh_short_08.wav",
+   "role": "swoosh_short",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.073,
+   "peak_db": -3.0,
+   "rms_db": -16.89,
+   "centroid_hz": 1710,
+   "licence_class": "cc0",
+   "licence": "CC0",
+   "licence_url": "",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-12.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/ta_da_01.wav",
+   "role": "ta_da",
+   "vibes": [
+    "win",
+    "tension"
+   ],
+   "duration": 0.582,
+   "peak_db": -3.0,
+   "rms_db": -14.45,
+   "centroid_hz": 1646,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/digital-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "threeTone2.ogg",
+   "pack": "Kenney - Digital Audio"
+  },
+  {
+   "file": "sfx_real/whoosh_01.wav",
+   "role": "whoosh",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.115,
+   "peak_db": -1.0,
+   "rms_db": -11.05,
+   "centroid_hz": 1450,
+   "licence_class": "cc0",
+   "licence": "CC0 (per OpenGameArt page)",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-3.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/whoosh_02.wav",
+   "role": "whoosh",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.125,
+   "peak_db": -1.0,
+   "rms_db": -12.26,
+   "centroid_hz": 1583,
+   "licence_class": "cc0",
+   "licence": "CC0 (per OpenGameArt page)",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-7.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/whoosh_03.wav",
+   "role": "whoosh",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.153,
+   "peak_db": -1.0,
+   "rms_db": -14.11,
+   "centroid_hz": 1368,
+   "licence_class": "cc0",
+   "licence": "CC0 (per OpenGameArt page)",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-8.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/whoosh_04.wav",
+   "role": "whoosh",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.135,
+   "peak_db": -1.0,
+   "rms_db": -14.98,
+   "centroid_hz": 1833,
+   "licence_class": "cc0",
+   "licence": "CC0 (per OpenGameArt page)",
+   "source_url": "https://opengameart.org/content/swishes-sound-pack",
+   "author": "artisticdude",
+   "title": "swishes/swish-9.wav",
+   "pack": "OpenGameArt - Swishes Sound Pack"
+  },
+  {
+   "file": "sfx_real/whoosh_05.wav",
+   "role": "whoosh",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.587,
+   "peak_db": -1.0,
+   "rms_db": -23.91,
+   "centroid_hz": 2375,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/rpg-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "cloth1.ogg",
+   "pack": "Kenney - RPG Audio"
+  },
+  {
+   "file": "sfx_real/whoosh_06.wav",
+   "role": "whoosh",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.345,
+   "peak_db": -1.0,
+   "rms_db": -20.37,
+   "centroid_hz": 2282,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/rpg-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "cloth2.ogg",
+   "pack": "Kenney - RPG Audio"
+  },
+  {
+   "file": "sfx_real/whoosh_07.wav",
+   "role": "whoosh",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.475,
+   "peak_db": -1.0,
+   "rms_db": -21.48,
+   "centroid_hz": 2059,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/rpg-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "cloth3.ogg",
+   "pack": "Kenney - RPG Audio"
+  },
+  {
+   "file": "sfx_real/whoosh_08.wav",
+   "role": "whoosh",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.203,
+   "peak_db": -1.0,
+   "rms_db": -22.39,
+   "centroid_hz": 3340,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "source_url": "https://kenney.nl/assets/casino-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "card-slide-1.ogg",
+   "pack": "Kenney - Casino Audio 1.1"
+  },
+  {
+   "file": "sfx_real/whoosh_long_01.wav",
+   "role": "whoosh_long",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.975,
+   "peak_db": -6.52,
+   "rms_db": -24.63,
+   "centroid_hz": 6165,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "whoosh_long synth v0",
+   "pack": "own synth (band-swept noise, rise and fall)"
+  },
+  {
+   "file": "sfx_real/whoosh_long_02.wav",
+   "role": "whoosh_long",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 1.163,
+   "peak_db": -6.73,
+   "rms_db": -24.86,
+   "centroid_hz": 6148,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "whoosh_long synth v1",
+   "pack": "own synth (band-swept noise, rise and fall)"
+  },
+  {
+   "file": "sfx_real/whoosh_long_03.wav",
+   "role": "whoosh_long",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.839,
+   "peak_db": -7.65,
+   "rms_db": -24.35,
+   "centroid_hz": 2961,
+   "licence_class": "cc0",
+   "licence": "CC0 (own synthesis)",
+   "licence_url": "",
+   "source_url": "procedural",
+   "author": "Clipping Tools (original synthesis, build_sfx_vibes.py)",
+   "title": "whoosh_long synth v2",
+   "pack": "own synth (band-swept noise, rise and fall)"
+  },
+  {
+   "file": "sfx_real/whoosh_long_04.wav",
+   "role": "whoosh_long",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.569,
+   "peak_db": -6.62,
+   "rms_db": -30.52,
+   "centroid_hz": 4620,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/casino-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "card-slide-2.ogg",
+   "pack": "Kenney - Casino Audio 1.1"
+  },
+  {
+   "file": "sfx_real/whoosh_long_05.wav",
+   "role": "whoosh_long",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.585,
+   "peak_db": -3.0,
+   "rms_db": -31.77,
+   "centroid_hz": 4975,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/casino-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "card-slide-5.ogg",
+   "pack": "Kenney - Casino Audio 1.1"
+  },
+  {
+   "file": "sfx_real/whoosh_long_06.wav",
+   "role": "whoosh_long",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.636,
+   "peak_db": -3.0,
+   "rms_db": -32.7,
+   "centroid_hz": 5677,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/casino-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "card-slide-7.ogg",
+   "pack": "Kenney - Casino Audio 1.1"
+  },
+  {
+   "file": "sfx_real/whoosh_long_07.wav",
+   "role": "whoosh_long",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.668,
+   "peak_db": -3.0,
+   "rms_db": -32.41,
+   "centroid_hz": 4397,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/casino-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "card-slide-8.ogg",
+   "pack": "Kenney - Casino Audio 1.1"
+  },
+  {
+   "file": "sfx_real/whoosh_long_08.wav",
+   "role": "whoosh_long",
+   "vibes": [
+    "transition"
+   ],
+   "duration": 0.667,
+   "peak_db": -3.0,
+   "rms_db": -26.83,
+   "centroid_hz": 9023,
+   "licence_class": "cc0",
+   "licence": "CC0 1.0",
+   "licence_url": "",
+   "source_url": "https://kenney.nl/assets/rpg-audio",
+   "author": "Kenney Vleugels (Kenney.nl)",
+   "title": "clothBelt.ogg",
+   "pack": "Kenney - RPG Audio"
+  },
+  {
+   "file": "sfx_real/wolf_whistle_01.wav",
+   "role": "wolf_whistle",
+   "vibes": [
+    "bro-moment",
+    "cute"
+   ],
+   "duration": 1.094,
+   "peak_db": -3.0,
+   "rms_db": -14.93,
+   "centroid_hz": 2049,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wolf_whistle.ogg",
+   "author": "self",
+   "title": "Wolf whistle.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/yawn_01.wav",
+   "role": "yawn",
+   "vibes": [
+    "awkward",
+    "sarcasm"
+   ],
+   "duration": 2.5,
+   "peak_db": -5.48,
+   "rms_db": -23.37,
+   "centroid_hz": 2789,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Yawning_1.ogg",
+   "author": "ezwa",
+   "title": "Yawning 1.ogg",
+   "pack": "Wikimedia Commons"
+  },
+  {
+   "file": "sfx_real/yawn_02.wav",
+   "role": "yawn",
+   "vibes": [
+    "awkward",
+    "sarcasm"
+   ],
+   "duration": 2.5,
+   "peak_db": -3.0,
+   "rms_db": -22.95,
+   "centroid_hz": 5231,
+   "licence_class": "cc0",
+   "licence": "Public domain",
+   "licence_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Yawning_2.ogg",
+   "author": "ezwa",
+   "title": "Yawning 2.ogg",
+   "pack": "Wikimedia Commons"
+  }
+ ],
+ "rejected": [],
+ "log": []
+}

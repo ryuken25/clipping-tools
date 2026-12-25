@@ -1,0 +1,60 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.0,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "rgb_glitch",
+ "name": "Glitch RGB",
+ "category": "glitch",
+ "effect": "glitch",
+ "weight": "heavy",
+ "roles": [
+  "kaget",
+  "fail"
+ ],
+ "anchor": "beat_start",
+ "duration_s": 0.32,
+ "intensity": {
+  "1": {
+   "chroma_px": 8,
+   "noise": 16,
+   "jitter_px": 12
+  },
+  "2": {
+   "chroma_px": 14,
+   "noise": 28,
+   "jitter_px": 24
+  },
+  "3": {
+   "chroma_px": 20,
+   "noise": 40,
+   "jitter_px": 32
+  }
+ },
+ "pair_sfx_role": "glitch",
+ "cooldown_s": 5,
+ "max_per_clip": 2,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "glitch",
+  "rgb_px": 14
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.6,
+  "seconds": 1.6
+ }
+}

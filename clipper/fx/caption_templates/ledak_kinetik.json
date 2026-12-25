@@ -1,0 +1,94 @@
+{
+  "id": "ledak_kinetik",
+  "name": "Ledak Kinetik",
+  "mood": "Kata besar Impact yang menghantam dari ukuran besar ke tempatnya, maks 3 kata per kartu, outline tebal. Untuk momen teriak, ribut, panik, punchline keras; tone loud/laugh dibuat paling dramatis.",
+  "best_for": [
+    "comedy",
+    "podcast",
+    "vtuber"
+  ],
+  "font": "impact.ttf",
+  "size": 110,
+  "case": "upper",
+  "fill": "#FFFFFF",
+  "key_fill": "#FFD400",
+  "stroke": {
+    "width": 12,
+    "color": "#000000"
+  },
+  "shadow": {
+    "dx": 0,
+    "dy": 8,
+    "blur": 6,
+    "alpha": 0.6
+  },
+  "layout": {
+    "max_words": 3,
+    "max_lines": 2,
+    "gap": 20,
+    "line_height": 0.95,
+    "align": "center",
+    "y": 1380,
+    "break_on": [
+      ".",
+      "?",
+      "!",
+      ","
+    ]
+  },
+  "box": {
+    "type": "none",
+    "color": "#000000",
+    "alpha": 0.55,
+    "radius": 26,
+    "pad_x": 34,
+    "pad_y": 18
+  },
+  "appear": "progressive",
+  "unspoken_alpha": 0.35,
+  "word_in": {
+    "type": "zoom_out",
+    "dur": 0.1,
+    "from_scale": 1.5,
+    "from_alpha": 0.0,
+    "dy": 0,
+    "overshoot": 0.18
+  },
+  "active": {
+    "mode": "color_scale",
+    "color": "#FFD400",
+    "scale": 1.1
+  },
+  "card_out": {
+    "type": "none",
+    "dur": 0.0
+  },
+  "tone": {
+    "loud": {
+      "scale": 1.3,
+      "fill": "#FF3B30",
+      "shake": 7,
+      "stroke_width": 14
+    },
+    "soft": {
+      "scale": 0.85,
+      "alpha": 0.8
+    },
+    "high": {
+      "scale": 1.14,
+      "fill": "#FFD400",
+      "rise": 16,
+      "shake": 2
+    },
+    "drawl": {
+      "stretch": 1.3,
+      "wave": 8
+    },
+    "laugh": {
+      "scale": 1.2,
+      "fill": "#FFD400",
+      "shake": 5,
+      "emoji": "🤣"
+    }
+  }
+}

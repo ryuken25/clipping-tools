@@ -1,0 +1,82 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": 0.04,
+ "footprint": {
+  "w": 520,
+  "h": 520,
+  "anchors": [
+   "upper_right",
+   "upper_left",
+   "mid_right",
+   "mid_left"
+  ]
+ },
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "comic_burst",
+ "name": "Panel ledakan komik",
+ "category": "comic",
+ "effect": "comic",
+ "weight": "heavy",
+ "roles": [
+  "punchline",
+  "final_punchline",
+  "kaget",
+  "reveal"
+ ],
+ "anchor": "last_word_end",
+ "duration_s": 0.8,
+ "intensity": {
+  "1": {
+   "kind": "burst",
+   "size": 420,
+   "dur_s": 0.6,
+   "texts": [
+    "HAH?!",
+    "WADUH!"
+   ]
+  },
+  "2": {
+   "kind": "burst",
+   "size": 520,
+   "dur_s": 0.8,
+   "texts": [
+    "DUAR!",
+    "BRAK!",
+    "JDER!"
+   ]
+  },
+  "3": {
+   "kind": "burst",
+   "size": 620,
+   "dur_s": 1.0,
+   "texts": [
+    "DUAR!",
+    "JDER!"
+   ]
+  }
+ },
+ "pair_sfx_role": "boing",
+ "cooldown_s": 5,
+ "max_per_clip": 3,
+ "covers_face": false,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "vtuber",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "burst"
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.5,
+  "seconds": 1.6
+ }
+}

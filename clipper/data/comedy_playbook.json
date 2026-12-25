@@ -1,0 +1,388 @@
+{
+ "version": 1,
+ "source": {
+  "style_card": "data/style_refs/STYLE_CARD.md",
+  "style_ref": "data/style_refs/Ebc5zN0-ZIQ.json",
+  "analysed_video": "LacN6WPYThs (HAS Creative)"
+ },
+ "notes": "Tiap angka punya `src` = detik contoh di style card. Teks pop buatan sendiri (bahasa channel), bukan meme berhak cipta. sfx = role sfx_vibes.ROLE_INFO, vfx = id vfx/presets.",
+ "at_grammar": {
+  "regex": "^(word_end|pause_start|next_word_start|laugh_start)([+-]\\d+(\\.\\d+)?)?$",
+  "word_end": "akhir kata pemicu (detik sumber) + offset",
+  "pause_start": "awal jeda >= 0.5 s setelah kata pemicu + offset (SFX tidak boleh di tengah kata)",
+  "next_word_start": "awal kata berikutnya - offset (hit masuk sebelum kata, contoh 58.98)",
+  "laugh_start": "awal tawa (laugh_signal) + offset"
+ },
+ "density": {
+  "sfx_per_10s": 0.73,
+  "sfx_per_10s_range": [
+   0.55,
+   0.91
+  ],
+  "vfx_per_10s": 1.06,
+  "vfx_per_10s_range": [
+   0.8,
+   1.33
+  ],
+  "tolerance": 0.25,
+  "zoom_family_per_10s": 0.65,
+  "src": "STYLE_CARD: 9 SFX + 13 efek dalam 123 dtk isi",
+  "example_40s": {
+   "sfx": [
+    2,
+    4
+   ],
+   "vfx": [
+    3,
+    5
+   ]
+  },
+  "weak_beats": "kurang beat kuat -> jangan dipaksa: pakai text_pop atau punch_in intensitas 1"
+ },
+ "timing": {
+  "offset_s_median": 0.07,
+  "hold_s_median": 1.3,
+  "sfx_rel_speech_db_median": -5.5,
+  "src": "STYLE_CARD angka kunci"
+ },
+ "no_repeat_consecutive": {
+  "enabled": true,
+  "key": "id",
+  "rule": "kombinasi (id) yang sama tidak boleh dipakai dua kali berturut-turut; tiap mood punya >= 2 kombinasi berbeda sehingga selalu ada pengganti",
+  "also_same_vfx_back_to_back": false
+ },
+ "fixed": [
+  {
+   "id": "hook_slam",
+   "beat": "hook",
+   "sfx": "whoosh",
+   "vfx": "word_slam",
+   "text_pop": null,
+   "at": "word_end+0.00",
+   "hold_s": 1.0,
+   "intensity": 2,
+   "src": "0.0-2.75 kartu judul sejak frame 0 (wajib: word slam di 0 dtk)",
+   "t_fixed": 0.0
+  },
+  {
+   "id": "hook_exit",
+   "beat": "transisi_hook",
+   "sfx": "paper_rip",
+   "vfx": "whip_zoom",
+   "text_pop": null,
+   "at": "word_end+0.40",
+   "hold_s": 0.45,
+   "intensity": 1,
+   "src": "2.80 sobekan kertas saat kartu hook keluar (+0.40 dari kata terakhir judul, 0.3 s)"
+  },
+  {
+   "id": "final_impact",
+   "beat": "final_punchline",
+   "sfx": "punch_hit",
+   "vfx": "impact_flash",
+   "text_pop": null,
+   "at": "word_end+0.00",
+   "hold_s": 1.2,
+   "intensity": 2,
+   "src": "119.40 punch-in + 120.64 whoosh/boom di punchline akhir (-0.02; wajib: impact di punchline akhir)"
+  }
+ ],
+ "moods": [
+  {
+   "mood": "ngakak",
+   "desc": "tawa pecah / reaksi ngakak setelah punchline",
+   "ref_count": 5,
+   "combos": [
+    {
+     "id": "ngakak_tilt",
+     "sfx": "sticker_pop",
+     "vfx": "tilt_punch",
+     "text_pop": "WKWKWK",
+     "at": "word_end+0.07",
+     "hold_s": 1.2,
+     "intensity": 2,
+     "src": "65.03 tilt close-up (+0.07, hold 1.17); 6.10 pop di potongan ke tawa (-0.02)"
+    },
+    {
+     "id": "ngakak_ramp",
+     "sfx": "comic_stab",
+     "vfx": "slow_push",
+     "text_pop": null,
+     "at": "word_end+0.00",
+     "hold_s": 1.3,
+     "intensity": 3,
+     "src": "69.27 zoom ramp (-0.03, hold 1.28); 73.79 stinger musik di atas tawa (diganti stab sintetis 0.6 s)"
+    },
+    {
+     "id": "ngakak_punch",
+     "sfx": "boing",
+     "vfx": "punch_in",
+     "text_pop": "NGAKAK",
+     "at": "laugh_start+0.10",
+     "hold_s": 1.2,
+     "intensity": 2,
+     "src": "39.10 / 70.55 reaksi tawa lanjut (hold median 1.30)"
+    }
+   ]
+  },
+  {
+   "mood": "canggung",
+   "desc": "jeda canggung, lawan bicara diam / bingung",
+   "ref_count": 2,
+   "combos": [
+    {
+     "id": "canggung_jangkrik",
+     "sfx": "crickets",
+     "vfx": "slow_push",
+     "text_pop": "...",
+     "at": "pause_start+0.30",
+     "hold_s": 1.6,
+     "intensity": 1,
+     "src": "58.97-62.6 close-up diam di jeda 2.6 s; jeda tawa 1.2-3.3 s dibiarkan"
+    },
+    {
+     "id": "canggung_freeze",
+     "sfx": "tape_slowdown",
+     "vfx": "freeze_desat",
+     "text_pop": "HENING",
+     "at": "word_end+0.08",
+     "hold_s": 0.8,
+     "intensity": 2,
+     "src": "58.98 hit di dalam jeda (offset median SFX +0.07)"
+    },
+    {
+     "id": "canggung_wobble",
+     "sfx": "record_scratch",
+     "vfx": "jelly_wobble",
+     "text_pop": "LAH",
+     "at": "word_end+0.07",
+     "hold_s": 0.9,
+     "intensity": 1,
+     "src": "offset median efek +0.07; hold 0.9 (tilt family)"
+    }
+   ]
+  },
+  {
+   "mood": "kaget",
+   "desc": "muka kaget / reaksi tak percaya",
+   "ref_count": 3,
+   "combos": [
+    {
+     "id": "kaget_boom",
+     "sfx": "boom_thud",
+     "vfx": "punch_in",
+     "text_pop": "HAH?",
+     "at": "word_end+0.03",
+     "hold_s": 0.6,
+     "intensity": 3,
+     "src": "9.29 bass hit (+0.03, 0.2 s, -5.5 dB); 19.70 punch close-up (-0.02, hold 0.57)"
+    },
+    {
+     "id": "kaget_hit",
+     "sfx": "punch_hit",
+     "vfx": "camera_shake",
+     "text_pop": null,
+     "at": "word_end+0.05",
+     "hold_s": 0.5,
+     "intensity": 1,
+     "src": "91.49 bass hit muka kaget (+0.51 -> kita rapatkan ke +0.05); shake = tambahan kita, referensi 0"
+    },
+    {
+     "id": "kaget_stab",
+     "sfx": "comic_stab",
+     "vfx": "punch_in",
+     "text_pop": "SERIUS?!",
+     "at": "word_end+0.07",
+     "hold_s": 0.6,
+     "intensity": 2,
+     "src": "19.70 punch-in kaget (hold 0.57); offset median +0.07"
+    }
+   ]
+  },
+  {
+   "mood": "roasting",
+   "desc": "nyindir / ngeledek lawan bicara",
+   "ref_count": 1,
+   "combos": [
+    {
+     "id": "roast_punch",
+     "sfx": "swoosh_short",
+     "vfx": "punch_in",
+     "text_pop": "WADUH",
+     "at": "word_end+0.07",
+     "hold_s": 1.4,
+     "intensity": 2,
+     "src": "10.50 zoom ke muka saat 'jaman itu lu belum ada' (hold 1.4); 82.33 swish 0.15 s"
+    },
+    {
+     "id": "roast_tilt",
+     "sfx": "bonk",
+     "vfx": "tilt_punch",
+     "text_pop": "KENA!",
+     "at": "word_end+0.10",
+     "hold_s": 1.2,
+     "intensity": 1,
+     "src": "65.03 tilt (hold 1.17); bonk setelah kalimat sindiran"
+    },
+    {
+     "id": "roast_ping",
+     "sfx": "error_ping",
+     "vfx": "kinetic_keyword",
+     "text_pop": "ADUH",
+     "at": "word_end+0.07",
+     "hold_s": 1.0,
+     "intensity": 2,
+     "src": "offset median +0.07; teks pop = kata kunci sindiran"
+    }
+   ]
+  },
+  {
+   "mood": "absurd",
+   "desc": "cerita/ucapan ngaco, tidak masuk akal",
+   "ref_count": 1,
+   "combos": [
+    {
+     "id": "absurd_stab",
+     "sfx": "comic_stab",
+     "vfx": "jelly_wobble",
+     "text_pop": "HAH?",
+     "at": "word_end+0.07",
+     "hold_s": 0.9,
+     "intensity": 2,
+     "src": "73.79 stinger di atas tawa 'aku bergetar disentuh' (absurd)"
+    },
+    {
+     "id": "absurd_whistle",
+     "sfx": "slide_whistle",
+     "vfx": "tilt_punch",
+     "text_pop": "LAH?",
+     "at": "word_end+0.08",
+     "hold_s": 1.2,
+     "intensity": 2,
+     "src": "65.03 tilt (hold 1.17)"
+    },
+    {
+     "id": "absurd_glitch",
+     "sfx": "boing",
+     "vfx": "rgb_glitch",
+     "text_pop": "APAAN",
+     "at": "laugh_start+0.10",
+     "hold_s": 0.6,
+     "intensity": 1,
+     "src": "reaksi tawa sesudah ucapan absurd (39.10 / 70.55)"
+    }
+   ]
+  },
+  {
+   "mood": "sok_serius",
+   "desc": "dramatis palsu: pamer, sok penting, 'tunggu deh'",
+   "ref_count": 2,
+   "combos": [
+    {
+     "id": "serius_noir",
+     "sfx": "dramatic_sting",
+     "vfx": "drama_noir",
+     "text_pop": null,
+     "at": "next_word_start-0.16",
+     "hold_s": 1.6,
+     "intensity": 2,
+     "src": "58.98 sting 0.16 s sebelum 'Tunggu deh' + close-up 58.97"
+    },
+    {
+     "id": "serius_push",
+     "sfx": "suspense_hit",
+     "vfx": "slow_push",
+     "text_pop": "SERIUS",
+     "at": "word_end+0.20",
+     "hold_s": 1.6,
+     "intensity": 1,
+     "src": "37.50 punch-in 'gue gini-gini juga jagoan' (+0.20, hold 1.6)"
+    },
+    {
+     "id": "serius_spot",
+     "sfx": "heartbeat",
+     "vfx": "spotlight",
+     "text_pop": "TUNGGU DULU",
+     "at": "pause_start+0.10",
+     "hold_s": 1.6,
+     "intensity": 1,
+     "src": "jeda suspense 58.97 (hold close-up 3.6 s, kita 1.6)"
+    }
+   ]
+  },
+  {
+   "mood": "gagal",
+   "desc": "rencana/aksi gagal, malu",
+   "ref_count": 0,
+   "combos": [
+    {
+     "id": "gagal_trombone",
+     "sfx": "fail_trombone",
+     "vfx": "freeze_desat",
+     "text_pop": "GAGAL",
+     "at": "word_end+0.08",
+     "hold_s": 0.8,
+     "intensity": 2,
+     "src": "tidak ada di referensi: timing pakai offset median +0.07, hold freeze 0.8"
+    },
+    {
+     "id": "gagal_tape",
+     "sfx": "tape_slowdown",
+     "vfx": "speed_ramp",
+     "text_pop": null,
+     "at": "word_end+0.07",
+     "hold_s": 1.0,
+     "intensity": 1,
+     "src": "tidak ada di referensi: offset median +0.07"
+    },
+    {
+     "id": "gagal_fall",
+     "sfx": "cartoon_fall",
+     "vfx": "jelly_wobble",
+     "text_pop": "YAH...",
+     "at": "word_end+0.07",
+     "hold_s": 0.9,
+     "intensity": 2,
+     "src": "tidak ada di referensi: offset median +0.07, hold tilt family 0.9"
+    }
+   ]
+  },
+  {
+   "mood": "wholesome",
+   "desc": "momen manis / tulus",
+   "ref_count": 1,
+   "combos": [
+    {
+     "id": "wholesome_leak",
+     "sfx": "chime_sparkle",
+     "vfx": "light_leak",
+     "text_pop": null,
+     "at": "pause_start+0.48",
+     "hold_s": 2.0,
+     "intensity": 1,
+     "src": "105.86 musik latar lembut saat baca pesan fans (+0.48 dalam jeda 1.5 s)"
+    },
+    {
+     "id": "wholesome_push",
+     "sfx": "chime_sparkle",
+     "vfx": "slow_push",
+     "text_pop": "AWW",
+     "at": "word_end+0.48",
+     "hold_s": 2.0,
+     "intensity": 1,
+     "src": "105.86 (+0.48); shot terpanjang 13.5 s tanpa potong"
+    },
+    {
+     "id": "wholesome_ding",
+     "sfx": "ding_pos",
+     "vfx": "spotlight",
+     "text_pop": "MANIS BANGET",
+     "at": "word_end+0.07",
+     "hold_s": 1.6,
+     "intensity": 1,
+     "src": "119.40 punch-in kalimat tulus 'tolong pertemukan aku dengannya' (+0.06)"
+    }
+   ]
+  }
+ ]
+}

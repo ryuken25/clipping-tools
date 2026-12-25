@@ -1,0 +1,178 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "clipping-tools:director_v2",
+  "title": "DirectorV2",
+  "type": "object",
+  "required": ["version", "clip", "openers", "decision", "hooks", "beats", "fx", "meta"],
+  "additionalProperties": false,
+  "definitions": {
+    "sec": {"type": "number", "minimum": 0},
+    "score": {"type": "integer", "minimum": 0, "maximum": 5},
+    "item": {
+      "type": "object", "required": ["score", "evidence"], "additionalProperties": false,
+      "properties": {"score": {"$ref": "#/definitions/score"}, "evidence": {"type": "string", "maxLength": 120}, "capped": {"type": "boolean"}, "na": {"type": "boolean"}}
+    },
+    "role": {"enum": ["hook", "setup", "build", "reveal", "punchline", "final_punchline", "kaget", "canggung", "fail", "emosional", "transisi"]},
+    "opener": {
+      "type": "object",
+      "required": ["id", "units", "a", "b", "s", "e", "dur", "text", "position", "eligible", "scores", "total", "rank"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^o[0-9]+$"},
+        "units": {"type": "array", "items": {"type": "string", "pattern": "^U[0-9]+$"}, "minItems": 1, "maxItems": 2},
+        "a": {"type": "integer", "minimum": 0}, "b": {"type": "integer", "minimum": 0},
+        "s": {"$ref": "#/definitions/sec"}, "e": {"$ref": "#/definitions/sec"}, "dur": {"type": "number", "minimum": 0},
+        "text": {"type": "string", "minLength": 1},
+        "position": {"enum": ["pre", "first", "inside"]},
+        "eligible": {"type": "boolean"},
+        "ineligible_reason": {"type": ["string", "null"]},
+        "sung": {"type": "boolean"},
+        "starts_mid_unit": {"type": "boolean"},
+        "scores": {
+          "type": "object", "additionalProperties": false,
+          "required": ["kejutan", "konflik", "pertanyaan", "detail", "mandiri", "panjang"],
+          "properties": {
+            "kejutan": {"$ref": "#/definitions/item"}, "konflik": {"$ref": "#/definitions/item"},
+            "pertanyaan": {"$ref": "#/definitions/item"}, "detail": {"$ref": "#/definitions/item"},
+            "mandiri": {"$ref": "#/definitions/item"}, "panjang": {"$ref": "#/definitions/item"},
+            "nama": {"$ref": "#/definitions/item"}, "reaksi": {"$ref": "#/definitions/item"},
+            "tawa": {"$ref": "#/definitions/item"}, "payoff": {"$ref": "#/definitions/item"}
+          }
+        },
+        "total": {"type": "number", "minimum": 0, "maximum": 5},
+        "rank": {"type": "integer", "minimum": 1},
+        "note": {"type": "string", "maxLength": 200}
+      }
+    },
+    "teaser": {
+      "type": "object", "required": ["from_s", "to_s", "opener_id", "kind"], "additionalProperties": false,
+      "properties": {
+        "from_s": {"$ref": "#/definitions/sec"}, "to_s": {"$ref": "#/definitions/sec"},
+        "opener_id": {"type": "string"}, "kind": {"enum": ["sentence", "sung"]},
+        "headline": {"type": "string", "maxLength": 90}, "emph": {"type": "array", "items": {"type": "string"}, "maxItems": 4}
+      }
+    },
+    "hook": {
+      "type": "object", "required": ["angle", "text", "quote", "span", "consistent_with_opener", "default"], "additionalProperties": false,
+      "properties": {
+        "angle": {"enum": ["kutipan_kuat", "penasaran", "konflik", "konteks"]},
+        "text": {"type": "string", "pattern": "^\\S+(\\s+\\S+){0,5}$"},
+        "headline": {"type": ["string", "null"], "maxLength": 90},
+        "emph": {"type": "array", "items": {"type": "string"}, "maxItems": 2},
+        "quote": {"type": "string"},
+        "span": {"type": "array", "items": {"$ref": "#/definitions/sec"}, "minItems": 2, "maxItems": 2},
+        "opener_id": {"type": ["string", "null"]},
+        "consistency": {"type": "number", "minimum": 0, "maximum": 1},
+        "consistent_with_opener": {"type": "boolean"},
+        "default": {"type": "boolean"},
+        "title_check": {
+          "type": "object", "additionalProperties": true,
+          "properties": {
+            "ok": {"type": "boolean"}, "codes": {"type": "array", "items": {"type": "string"}}, "t1": {"type": "boolean"},
+            "judged": {"type": "boolean"}, "mode": {"enum": ["llm", "heuristic", "skipped"]}, "why": {"type": "string"},
+            "judge": {"type": ["object", "null"]}, "model": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "beat": {
+      "type": "object", "required": ["id", "t", "end", "role", "intensity", "words", "speaker"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^b[0-9]+$"},
+        "t": {"$ref": "#/definitions/sec"}, "end": {"$ref": "#/definitions/sec"},
+        "role": {"$ref": "#/definitions/role"},
+        "intensity": {"type": "integer", "minimum": 1, "maximum": 3},
+        "words": {"type": "string", "minLength": 1, "maxLength": 120},
+        "speaker": {"type": ["string", "null"], "pattern": "^p[0-9]+$"},
+        "fx": {"enum": ["auto", "sfx_only", "vfx_only", "none"]},
+        "pinned": {"type": "boolean"},
+        "source": {"enum": ["director", "user", "code"]},
+        "intent": {"enum": ["bercanda", "ejekan", "kaget", "canggung", "gagal", "tegang", "misteri", "haru", "serius", "pamer"]},
+        "laugh_after": {"type": "boolean"},
+        "pause_after_s": {"type": "number", "minimum": 0},
+        "trigger_quote": {"type": "string", "maxLength": 80},
+        "sfx_reason": {"type": "string", "maxLength": 200},
+        "ragu": {"type": "boolean"},
+        "trigger_ragu": {"type": "boolean"},
+        "mood": {"enum": ["ngakak", "canggung", "kaget", "roasting", "absurd", "sok_serius", "gagal", "wholesome"]},
+        "mood_source": {"enum": ["model", "code"]},
+        "combo_id": {"type": "string", "maxLength": 40}
+      }
+    },
+    "sfx_item": {
+      "type": "object", "required": ["t", "kind"], "additionalProperties": true,
+      "properties": {
+        "t": {"$ref": "#/definitions/sec"}, "kind": {"type": "string"}, "beat": {"type": "string"},
+        "beat_id": {"type": "string"}, "words": {"type": "string"}, "pinned": {"type": "boolean"}, "auto": {"type": "boolean"}
+      }
+    },
+    "vfx_item": {
+      "type": "object", "required": ["t", "preset", "intensity", "beat_role"], "additionalProperties": false,
+      "properties": {
+        "t": {"$ref": "#/definitions/sec"}, "preset": {"type": "string"}, "intensity": {"type": "integer", "minimum": 1, "maximum": 3},
+        "beat_role": {"$ref": "#/definitions/role"}, "beat_id": {"type": "string"}, "dur": {"type": "number", "minimum": 0},
+        "heavy": {"type": "boolean"}, "pinned": {"type": "boolean"}, "word": {"type": "string"},
+        "mood": {"type": "string"}, "combo_id": {"type": "string"}, "params": {"type": "object"}, "pop": {"type": "boolean"}
+      }
+    }
+  },
+  "properties": {
+    "version": {"const": 2},
+    "clip": {
+      "type": "object", "required": ["source_id", "start_s", "end_s", "range_locked", "template"], "additionalProperties": false,
+      "properties": {
+        "source_id": {"type": "string"}, "start_s": {"$ref": "#/definitions/sec"}, "end_s": {"$ref": "#/definitions/sec"},
+        "orig_start_s": {"$ref": "#/definitions/sec"}, "range_locked": {"type": "boolean"}, "template": {"type": "string"},
+        "singing": {"type": "boolean"}, "lang": {"type": "string"}
+      }
+    },
+    "openers": {"type": "array", "items": {"$ref": "#/definitions/opener"}, "maxItems": 8},
+    "decision": {
+      "type": "object",
+      "required": ["mode", "rule", "first_id", "best_id", "margin", "start_s", "teaser", "reason", "confidence", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {"enum": ["none", "move_start", "teaser"]},
+        "rule": {"enum": ["first_is_best", "margin_below_threshold", "teaser_stronger_sentence", "move_to_stronger_opener",
+                          "locked_range_pre", "payoff_too_far", "teaser_span_invalid", "template_no_teaser", "singing_payoff_too_far",
+                          "singing_teaser", "first_unscored", "no_transcript", "low_confidence", "clip_too_short", "user_range_changed", "move_past_connective",
+    "story4"]},
+        "first_id": {"type": ["string", "null"]}, "best_id": {"type": ["string", "null"]},
+        "margin": {"type": "number"},
+        "start_s": {"$ref": "#/definitions/sec"},
+        "teaser": {"oneOf": [{"type": "null"}, {"$ref": "#/definitions/teaser"}]},
+        "reason": {"type": "string", "minLength": 5, "maxLength": 300},
+        "model_hint": {"type": "string", "maxLength": 300},
+        "confidence": {"enum": ["high", "low"]},
+        "source": {"enum": ["director", "recomputed", "external"]}
+      }
+    },
+    "hooks": {"type": "array", "items": {"$ref": "#/definitions/hook"}, "maxItems": 4},
+    "beats": {"type": "array", "items": {"$ref": "#/definitions/beat"}, "maxItems": 24},
+    "fx": {
+      "type": "object", "required": ["sfx", "vfx", "zoom_points", "report"], "additionalProperties": false,
+      "properties": {
+        "sfx": {"type": "array", "items": {"$ref": "#/definitions/sfx_item"}},
+        "vfx": {"type": "array", "items": {"$ref": "#/definitions/vfx_item"}},
+        "zoom_points": {"type": "array", "items": {"type": "object", "required": ["t", "strength"],
+                        "properties": {"t": {"$ref": "#/definitions/sec"}, "strength": {"type": "number", "minimum": 0.03, "maximum": 0.15}}}},
+        "report": {"type": "array", "items": {"type": "object", "required": ["beat_id"],
+                   "properties": {"beat_id": {"type": "string"}, "sfx": {"type": ["string", "null"]}, "vfx": {"type": ["string", "null"]},
+                                  "skipped": {"type": "array", "items": {"type": "string"}}}}}
+      }
+    },
+    "drops": {"type": "array", "items": {"type": "object", "required": ["what", "why"],
+              "properties": {"what": {"type": "string"}, "why": {"type": "string"}, "raw": {}}}},
+    "meta": {
+      "type": "object", "required": ["prompt_version", "timing_quality"], "additionalProperties": true,
+      "properties": {
+        "prompt_version": {"type": "string"}, "examples_version": {"type": "string"},
+        "timing_quality": {"enum": ["whisper", "vtt", "interpolated", "none"]},
+        "models": {"type": "array", "items": {"type": "string"}}, "cost_usd": {"type": ["number", "null"]},
+        "latency_s": {"type": ["number", "null"]}, "brain": {"enum": ["llm", "claude", "user"]}, "warnings": {"type": "array", "items": {"type": "string"}},
+        "title_check": {"type": "object", "description": "Kualitas WP4 (gate hook.title_clear): {ok, text, codes, mode, why, rejected: [{text, why}]}"},
+        "sentence_complete": {"type": "object", "description": "Kualitas WP4 (gate hook.sentence_complete) planning-level result: hook_engine.sentence_complete(...) plus first_sentence {s, e, protect}"}
+      }
+    }
+  }
+}

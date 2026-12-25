@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": false,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "id": "tilt_punch",
+ "name": "Tilt punch (miring ngakak)",
+ "category": "zoom",
+ "effect": "tilt",
+ "weight": "heavy",
+ "roles": [
+  "punchline",
+  "final_punchline",
+  "kaget"
+ ],
+ "anchor": "last_word_end",
+ "offset_s": 0.07,
+ "duration_s": 1.2,
+ "extra": {
+  "mode": "tilt",
+  "up_s": 0.12,
+  "dir": 1
+ },
+ "intensity": {
+  "1": {
+   "angle_deg": 4.0
+  },
+  "2": {
+   "angle_deg": 6.0
+  },
+  "3": {
+   "angle_deg": 8.0
+  }
+ },
+ "pair_sfx_role": "swoosh",
+ "sfx_offset_s": 0.0,
+ "cooldown_s": 6,
+ "max_per_clip": 2,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": true,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "zoom",
+  "ease": "out_cubic",
+  "hold": true,
+  "rotate_deg": 6
+ },
+ "preview": {
+  "src": "synthetic",
+  "t": 0.4,
+  "seconds": 1.8
+ }
+}

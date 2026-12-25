@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "offset_s": 0.0,
+ "sfx_offset_s": -0.1,
+ "footprint": null,
+ "needs_silence": false,
+ "needs_face": false,
+ "at_cut": true,
+ "max_intensity_by_pack": {},
+ "pair_min_intensity": 1,
+ "extra": {},
+ "id": "whip_zoom",
+ "name": "Whip transisi",
+ "category": "transition",
+ "effect": "whip",
+ "weight": "heavy",
+ "roles": [
+  "transisi",
+  "reveal"
+ ],
+ "anchor": "nearest_cut",
+ "duration_s": 0.24,
+ "intensity": {
+  "1": {
+   "frames": 2,
+   "slide_px": 50,
+   "overscan": 0.1,
+   "sigma": 10,
+   "sigma2": 5
+  },
+  "2": {
+   "frames": 3,
+   "slide_px": 70,
+   "overscan": 0.14,
+   "sigma": 18,
+   "sigma2": 8
+  },
+  "3": {
+   "frames": 4,
+   "slide_px": 90,
+   "overscan": 0.18,
+   "sigma": 26,
+   "sigma2": 12
+  }
+ },
+ "pair_sfx_role": "whoosh",
+ "cooldown_s": 6,
+ "max_per_clip": 2,
+ "covers_face": true,
+ "flash": false,
+ "scale_change": false,
+ "templates": [
+  "podcast",
+  "vtuber",
+  "vtuber_clip"
+ ],
+ "css": {
+  "kind": "whip",
+  "blur_px": 18,
+  "slide_px": 70
+ },
+ "preview": {
+  "src": "real",
+  "t": 0.8,
+  "seconds": 1.6
+ }
+}

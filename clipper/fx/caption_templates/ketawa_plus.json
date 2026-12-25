@@ -1,0 +1,27 @@
+{
+  "id": "ketawa_plus",
+  "name": "Ketawa Plus",
+  "mood": "Fase 7 preset (docs/style-ketawa.md F6): yellow caps + thick black stroke, 3-4 words per chunk that hard-cut, spoken keyword in white with a tiny pop. Mid-lower band like the reference (y 0.58-0.62 H) but inside our Shorts/TikTok safe zone.",
+  "best_for": ["podcast", "comedy", "story"],
+  "font": "Anton-Regular.ttf",
+  "size": 92,
+  "case": "upper",
+  "fill": "#FFD400",
+  "key_fill": "#FFFFFF",
+  "stroke": {"width": 9, "color": "#000000"},
+  "shadow": {"dx": 0, "dy": 0, "blur": 0, "alpha": 0.0},
+  "layout": {"max_words": 4, "max_lines": 2, "gap": 20, "line_height": 0.98, "align": "center", "y": 1200, "break_on": [".", "?", "!"]},
+  "box": {"type": "none", "color": "#000000", "alpha": 0.0, "radius": 0, "pad_x": 0, "pad_y": 0},
+  "appear": "card",
+  "unspoken_alpha": 0.35,
+  "word_in": {"type": "pop", "dur": 0.1, "from_scale": 0.92, "from_alpha": 1.0, "dy": 0, "overshoot": 0.04},
+  "active": {"mode": "scale", "color": "#FFFFFF", "scale": 1.08},
+  "card_out": {"type": "none", "dur": 0.0},
+  "tone": {
+    "loud": {"scale": 1.14, "fill": "#FF4D4D", "stroke_width": 11},
+    "high": {"scale": 1.06, "rise": 6},
+    "laugh": {"scale": 1.08, "emoji": "😂"},
+    "drawl": {"stretch": 1.1},
+    "soft": {"scale": 0.92, "alpha": 0.9}
+  }
+}

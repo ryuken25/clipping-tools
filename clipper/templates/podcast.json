@@ -1,0 +1,333 @@
+{
+ "_comment": "Clipping Tools v33 look (speaker-tracked close crops, calm rhythm, yellow keyword captions, minimal badge). Since MEGAPROMPT_TUNTAS P0/P1: no intro, persistent top title (dark panel when the zone is busy), SFX density high with levels relative to the dialogue, boing end sting.",
+ "schema": 1,
+ "id": "podcast",
+ "style_id": "gofar_v1",
+ "name": "Podcast",
+ "description": "Talking-head podcast / interview: speaker-tracked close crops, calm rhythm, bold yellow-keyword captions, photo stickers, +5 s tail (the v33 look).",
+ "layout": {
+  "engine": "speaker_crop",
+  "target_face_ratio": 0.26,
+  "face_avoid": true,
+  "face_ypos": [
+   0.46,
+   0.5,
+   0.54
+  ]
+ },
+ "captions": {
+  "enabled": true,
+  "font": {
+   "family": "Arial Black",
+   "file": "ariblk.ttf",
+   "bold": false,
+   "axes": [],
+   "size": 96,
+   "min_size": 80
+  },
+  "case": "upper",
+  "fill": "#FFFFFF",
+  "highlight": "#FFD700",
+  "outline_w": 8,
+  "outline_color": "#000000",
+  "outer_outline_w": 0,
+  "shadow": 0,
+  "words_per_card": 3,
+  "y_frac": 0.72,
+  "y_closeup": 0.74,
+  "y_max": 0.78,
+  "pop": {
+   "scale": 95,
+   "alpha": 70
+  },
+  "number_highlight": false,
+  "language": {
+   "mode": "orig",
+   "target": "en"
+  }
+ },
+ "hook": {
+  "enabled": true,
+  "style": "title",
+  "top_frac": 0.085,
+  "min_size": 64,
+  "seconds": 2.6,
+  "mode": "persistent_top",
+  "fade_in_s": 0.25,
+  "panel": {
+   "mode": "auto",
+   "opacity": 0.55,
+   "pad": 26,
+   "radius": 30,
+   "edge_thr": 0.1,
+   "min_contrast": 4.5
+  }
+ },
+ "badge": {
+  "enabled": false,
+  "style": "minimal",
+  "text": "",
+  "mark": "default",
+  "scale": 1.0
+ },
+ "stickers": {
+  "enabled": false,
+  "max": 10,
+  "mode": "corner",
+  "style": "auto",
+  "burst": false
+ },
+ "sfx": {
+  "enabled": true,
+  "allowed_roles": [
+   "boing",
+   "rimshot",
+   "gasp",
+   "swoosh_short",
+   "crickets",
+   "record_scratch",
+   "bonk",
+   "ooh",
+   "slide_whistle",
+   "ta_da",
+   "bloop",
+   "ding_pos",
+   "sticker_pop",
+   "whoosh"
+  ],
+  "blocked_roles": [],
+  "allow_meme": false,
+  "max_per_clip": 0,
+  "riser": false,
+  "cut_whoosh": 0,
+  "min_gap_s": {
+   "sting": 2.5,
+   "whoosh": 0.8,
+   "ambient": 4.0,
+   "meme": 2.0
+  },
+  "density": "normal",
+  "level_lu": {
+   "sting": -2,
+   "meme": -2.5,
+   "whoosh": -3.0,
+   "ambient": -3.0
+  },
+  "level_gap_lu": {
+   "sting": -2.0,
+   "meme": -2.0,
+   "whoosh": -6.0,
+   "ambient": -8.0
+  },
+  "layering": {
+   "enabled": false,
+   "max_per_clip": 2,
+   "min_gap_s": 6.0
+  },
+  "audible_db": {
+   "sting": 1.5,
+   "meme": 1.5,
+   "whoosh": 1.5,
+   "ambient": 1.5
+  },
+  "duck_db": 0.0,
+  "snap_s": 0.6,
+  "end_sting": {
+   "enabled": false,
+   "kind": "boing",
+   "min_offset_s": 0.1,
+   "max_offset_s": 0.3
+  },
+  "max_lift_db": 6.0,
+  "beat_map": {
+   "final_punchline": [
+    "boing",
+    "rimshot"
+   ],
+   "surprise": [
+    "gasp",
+    "swoosh_short"
+   ],
+   "awkward": [
+    "crickets",
+    "record_scratch"
+   ],
+   "mental_hit": [
+    "bonk"
+   ],
+   "tease": [
+    "ooh"
+   ]
+  }
+ },
+ "rhythm": {
+  "sub_min_piece": 2.2,
+  "sub_spacing": 4.0,
+  "max_reactions": 2,
+  "reaction_min": 1.2,
+  "min_cut_s": 0.0,
+  "jump_cuts": true,
+  "pingpong_ban": true
+ },
+ "zoom": {
+  "enabled": true,
+  "amount": 0.12,
+  "max": 3,
+  "cap": 0.1,
+  "spacing": 4.0
+ },
+ "vfx": {
+  "enabled": true,
+  "pack": "hype",
+  "mandatory": true,
+  "banned": [
+   "camera_shake"
+  ]
+ },
+ "grade": {
+  "preset": "none"
+ },
+ "lower_third": {
+  "enabled": false
+ },
+ "footer": {
+  "enabled": false
+ },
+ "end_card": {
+  "enabled": false
+ },
+ "tail_extend_s": 5.0,
+ "thumbnail": {
+  "template": "split_band",
+  "layout": "face_big_text_top",
+  "font": "Arial Black",
+  "text_color": "#FFFFFF",
+  "highlight_color": "#FFD400",
+  "stroke": 10,
+  "max_words": 5,
+  "badge": true,
+  "prop": "auto",
+  "grade": "punchy",
+  "safe_zone_16x9": true,
+  "outline_speaker": false
+ },
+ "loudness": {
+  "target_lufs": -14.0,
+  "true_peak": -1.5
+ },
+ "framing": {
+  "two_up": "auto",
+  "multi": {
+   "min_turn_s": 1.0,
+   "rapid_turn_max_s": 3.0,
+   "rapid_gap_max_s": 0.8,
+   "duo_layout": "stacked",
+   "group_layout": "grid",
+   "group_min_people": 3,
+   "min_block_s": 1.2,
+   "offscreen_policy": "hold",
+   "max_people_grid": 6
+  }
+ },
+ "director": {
+  "persona": "",
+  "moment_prompt": "",
+  "hook_prompt": "",
+  "plan_prompt": "",
+  "safety_rules": [],
+  "teaser_margin": 1.5,
+  "structure": "auto",
+  "story4": {
+   "samples": 2,
+   "window_pre_s": 45.0,
+   "window_post_s": 180.0,
+   "target_s": [
+    45.0,
+    90.0
+   ],
+   "teaser": "auto",
+   "min_confidence": 0.7
+  },
+  "min_clip_s": 35.0,
+  "target_min_s": 38.0,
+  "target_max_s": 50.0
+ },
+ "ending": {
+  "mode": "semantic",
+  "max_tail_s": 20.0,
+  "window_s": 20.0,
+  "max_clip_s": 120.0,
+  "min_after_word_s": 0.25,
+  "laugh_fall_db": 12.0
+ },
+ "description_rules": {
+  "banned": [
+   "wajib ditonton",
+   "bikin ngakak",
+   "bikin ngakak parah",
+   "gak nyangka",
+   "nggak nyangka",
+   "gak bakal nyangka",
+   "epik",
+   "luar biasa",
+   "jangan lupa like",
+   "jangan lupa subscribe",
+   "like dan subscribe",
+   "like, share",
+   "subscribe sekarang",
+   "klik link",
+   "auto viral",
+   "pasti viral",
+   "viral banget",
+   "parah banget",
+   "seru banget",
+   "kocak abis",
+   "ngakak abis",
+   "sumpah ngakak",
+   "bikin baper",
+   "bikin nangis",
+   "bikin merinding",
+   "menggemparkan",
+   "heboh",
+   "sensasional",
+   "gak boleh dilewatkan",
+   "jangan sampai ketinggalan",
+   "tonton sampai habis",
+   "tonton sampai akhir",
+   "spill",
+   "fyp",
+   "dive into",
+   "game changer",
+   "game-changer",
+   "unleash",
+   "mind-blowing",
+   "mind blowing",
+   "you won't believe",
+   "you wont believe",
+   "must watch",
+   "must-watch",
+   "like and subscribe",
+   "don't forget to like",
+   "smash that like",
+   "hit the bell",
+   "insane",
+   "epic",
+   "unbelievable",
+   "jaw-dropping",
+   "blew my mind",
+   "going viral",
+   "delve",
+   "buckle up",
+   "in today's video",
+   "hilarious"
+  ],
+  "disclaimer": "Klip ini dipotong dari video aslinya untuk dibahas dan dinikmati ulang. Hak cipta tetap milik pemilik video asli; kalau mau menonton lengkap, buka tautan sumber di atas."
+ },
+ "intro": {
+  "mode": "teaser",
+  "hold_s": 0.0,
+  "teaser": {
+   "whoosh": false
+  }
+ }
+}
