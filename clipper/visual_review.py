@@ -134,7 +134,7 @@ def sample_review_timestamps(sheet: dict, total_dur: float) -> list[dict]:
 
 
 def review_frame_with_vision(jpeg_bytes: bytes, context: dict, model_name: str | None = None) -> dict:
-    """Call API model vision model (Claude / AI) or return cached result."""
+    """Call the vision model or return cached result."""
     h = hashlib.sha256(jpeg_bytes).hexdigest()
     cache_path = CACHE_DIR / f"{h}.json"
     if cache_path.is_file():

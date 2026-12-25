@@ -169,7 +169,7 @@
         "prompt_version": {"type": "string"}, "examples_version": {"type": "string"},
         "timing_quality": {"enum": ["whisper", "vtt", "interpolated", "none"]},
         "models": {"type": "array", "items": {"type": "string"}}, "cost_usd": {"type": ["number", "null"]},
-        "latency_s": {"type": ["number", "null"]}, "brain": {"enum": ["llm", "claude", "user"]}, "warnings": {"type": "array", "items": {"type": "string"}},
+        "latency_s": {"type": ["number", "null"]}, "brain": {"enum": ["llm", "external", "user"]}, "warnings": {"type": "array", "items": {"type": "string"}},
         "title_check": {"type": "object", "description": "Kualitas WP4 (gate hook.title_clear): {ok, text, codes, mode, why, rejected: [{text, why}]}"},
         "sentence_complete": {"type": "object", "description": "Kualitas WP4 (gate hook.sentence_complete) planning-level result: hook_engine.sentence_complete(...) plus first_sentence {s, e, protect}"}
       }

@@ -1,4 +1,4 @@
--- 0014_blind_tests: P5 blind test (Claude director vs LLM director). Additive. Rollback: DROP TABLE blind_reveal, blind_ratings, blind_items, blind_tests. Numbered 0014 on purpose, db.migrate applies by file name so the gap before 0015 is safe.
+-- 0014_blind_tests: P5 blind test (external director vs LLM director). Additive. Rollback: DROP TABLE blind_reveal, blind_ratings, blind_items, blind_tests. Numbered 0014 on purpose, db.migrate applies by file name so the gap before 0015 is safe.
 CREATE TABLE IF NOT EXISTS blind_tests(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS blind_items(
   source_start REAL,
   source_end REAL,
   label TEXT NOT NULL CHECK(label IN ('A','B')),
-  origin TEXT NOT NULL CHECK(origin IN ('claude','llm')),
+  origin TEXT NOT NULL CHECK(origin IN ('external','llm')),
   token TEXT NOT NULL UNIQUE,
   video_path TEXT NOT NULL,
   clip_id INTEGER,

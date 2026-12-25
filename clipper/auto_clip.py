@@ -2956,7 +2956,7 @@ def load_story_json(text: str, words: list[dict], start: float, end: float, tpl:
 
 
 def load_director_json(text: str, words: list[dict], start: float, end: float, tpl: dict | None) -> dict:
-    """--director-json: a director document (JSON text or @path) written by something else (P5 blind test: Claude).  Validated with hook_engine.validate_director
+    """--director-json: a director document (JSON text or @path) written by something else (P5 blind test).  Validated with hook_engine.validate_director
     (JSON Schema + semantic rules) BEFORE anything is rendered; an invalid document stops the run with every error listed."""
     import hook_engine as H
     raw = Path(text[1:]).read_text(encoding="utf-8") if text.startswith("@") else text

@@ -4007,7 +4007,7 @@ def v8_sfx_check(plan_sfx: list[dict], words: list[dict], beats: list[dict], seg
     for d in dropped:
         d = dict(d)
         d["_type"] = "sfx"
-        if d.get("reject") == "tanpa_justifikasi":       # an older Claude / P5 plan: say what is missing and what to add, not just "justify hilang"
+        if d.get("reject") == "tanpa_justifikasi":       # an older P5 plan: say what is missing and what to add, not just "justify hilang"
             d["reject_detail"] = (f"plan lama tanpa justifikasi ({d.get('reject_detail')}; src={d.get('src') or '?'}): SFX hanya dipasang bila plan memuat `justify` "
                                   "(peran beat, kata pemicu ter-align + waktu, alasan, deskripsi bunyi)")
         d["t_out"] = round(float(to_out(float(d["t"]) - start)), 3)
@@ -4402,7 +4402,7 @@ def v8_finish_quality(*, slug: str, outdir: Path, clip_id, duration: float, card
         except Exception as exc:  # noqa: BLE001
             tc = {"error": f"{type(exc).__name__}: {str(exc)[:100]}"}
         if hook and check_title and words_src and src_range and not (isinstance(title_judge, dict) and "jelas" in title_judge):
-            try:       # a Claude / P5 / owner plan has no director verdict: the same T1-T4 + second-model check the director runs (caption `ragu` words and the glossary included)
+            try:       # a P5 / owner plan has no director verdict: the same T1-T4 + second-model check the director runs (caption `ragu` words and the glossary included)
                 import ai_director as _AD
                 dchk = _AD.check_clip_title(hook, words_src, float(src_range[0]), float(src_range[1]), source_id=source_id, caption_words=asr.get("words") or [],
                                             glossary=q_in.get("glossary"), source=hook_source, teaser=teaser_src, use_judge=True)   # P5 v3 fix: always judge (was T1 only), the hook.title_clear gate fails an AI title without a verdict

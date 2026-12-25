@@ -2584,7 +2584,7 @@ def check_title(title: str, words_clip: list[dict] | None, *, source_id: str = "
 
 def check_clip_title(title: str, words: list[dict], start_s: float, end_s: float, *, source_id: str = "", caption_words=None, glossary: dict | None = None,
                      source: str = "ai", teaser: dict | None = None, use_judge: bool = True, use_cache: bool = True) -> dict:
-    """check_title for a title that is NOT from the director's own documents (a Claude/P5 external plan, an owner title, a gate): builds the heard words
+    """check_title for a title that is NOT from the director's own documents (an external P5 plan, an owner title, a gate): builds the heard words
     (start_s..end_s, plus the teaser span {from_s, to_s} when one plays first), the pre-cut tokens and the `ragu` tokens from `words` (source seconds).
     glossary None = glossary.load(source_id).  Same result as check_title."""
     ws = [w for w in words if w["s"] >= start_s - 0.03 and w["e"] <= end_s + 0.03]
